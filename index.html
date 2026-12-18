@@ -177,14 +177,19 @@
             โหมดดูอย่างเดียว
           </span>
 
-          <!-- Cloud Database Status / Config Button -->
+          <!-- Cloud Database Connection Icon Button -->
           <button
             id="openDbConfigBtn"
             type="button"
-            class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-100 text-xs sm:text-sm font-semibold border border-emerald-300/40 transition shrink-0"
+            title="กำลังเชื่อมต่อฐานข้อมูล..."
+            aria-label="กำลังเชื่อมต่อฐานข้อมูล..."
+            class="relative inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/20 transition shrink-0"
           >
-            <i data-lucide="database" class="w-4 h-4 text-amber-300 shrink-0"></i>
-            <span id="dbStatusLabel">ฐานข้อมูล: กำลังเชื่อมต่อ...</span>
+            <span id="dbStatusIconWrap" class="inline-flex items-center justify-center">
+              <i data-lucide="refresh-cw" class="w-4 h-4 text-amber-300 animate-spin"></i>
+            </span>
+            <span id="dbStatusDot" class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-pea-deep"></span>
+            <span id="dbStatusLabel" class="sr-only">กำลังเชื่อมต่อฐานข้อมูล...</span>
           </button>
 
           <!-- Admin-only Add Guide Button -->
@@ -337,8 +342,10 @@
         <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
         <span><strong>PEA IT Support</strong> — พัฒนาโดย : แผนกปฏิบัติการดิจิทัล (ผปด.)</span>
       </div>
-      <div id="footerDbHint" class="text-purple-300">
-        เชื่อมต่อ Firebase Realtime Database อัตโนมัติ (c3-it-support-hub)
+      <div id="footerDbHint" title="เชื่อมต่อ Firebase Realtime Database อัตโนมัติ" class="inline-flex items-center justify-center gap-1.5 text-purple-300">
+        <span id="footerDbIconWrap" class="inline-flex items-center justify-center">
+          <i data-lucide="cloud" class="w-4 h-4 text-emerald-400"></i>
+        </span>
       </div>
     </div>
   </footer>
@@ -724,7 +731,7 @@
 
         <div>
           <label for="adminPinInput" class="block text-sm font-semibold text-pea-deep mb-1">
-            รหัสผ่าน (Password สำหรับ Admin 2 บัญชี)
+            รหัสผ่าน (Password สำหรับ Admin 8 บัญชี)
           </label>
           <input
             id="adminPinInput"
@@ -1035,8 +1042,14 @@
       const RTDB_URL_STORAGE_KEY = 'pea_it_support_rtdb_url_v1';
       const ADMIN_USERNAME = 'admin';
       const ADMIN_ACCOUNTS = {
-        '503481': { label: 'Admin Account #1 (รหัส 503481)', code: 'แอดมิน พี่ตูน(บ้านแพ้ว)' },
-        '481426': { label: 'Admin Account #2 (รหัส 481426)', code: 'แอดมิน พี่รัก(สามพราน)' },
+        '503481': { label: 'Admin Account #1 (รหัส 503481)', code: 'แอดมิน พี่ตูน (บ้านแพ้ว)' },
+        '481426': { label: 'Admin Account #2 (รหัส 481426)', code: 'แอดมิน พี่รัก (สามพราน)' },
+        '510614': { label: 'Admin Account #3 (รหัส 510614)', code: 'แอดมิน น้องเนย์ (เขต ก.3)' },
+        '495189': { label: 'Admin Account #4 (รหัส 495189)', code: 'แอดมิน หัวหน้าพี่เอส (เขต ก.3)' },
+        '492655': { label: 'Admin Account #5 (รหัส 492655)', code: 'แอดมิน ชผ.พี่พีท (เขต ก.3)' },
+        '506449': { label: 'Admin Account #6 (รหัส 506449)', code: 'แอดมิน พี่บอล (เมืองกาญ)' },
+        '505251': { label: 'Admin Account #7 (รหัส 505251)', code: 'แอดมิน พี่ใหม่ (อู่ทอง)' },
+        '503425': { label: 'Admin Account #8 (รหัส 503425)', code: 'แอดมิน พี่แบงค์ (สุพรรณ)' },
       };
 
       // Application State
@@ -1061,8 +1074,11 @@
         modeAdminBtn: document.getElementById('modeAdminBtn'),
         roleStatusPill: document.getElementById('roleStatusPill'),
         openDbConfigBtn: document.getElementById('openDbConfigBtn'),
+        dbStatusIconWrap: document.getElementById('dbStatusIconWrap'),
+        dbStatusDot: document.getElementById('dbStatusDot'),
         dbStatusLabel: document.getElementById('dbStatusLabel'),
         footerDbHint: document.getElementById('footerDbHint'),
+        footerDbIconWrap: document.getElementById('footerDbIconWrap'),
         dbConfigModal: document.getElementById('dbConfigModal'),
         closeDbConfigModalBtn: document.getElementById('closeDbConfigModalBtn'),
         cancelDbConfigBtn: document.getElementById('cancelDbConfigBtn'),
@@ -1241,21 +1257,45 @@
         }
       }
 
-      // Update connection badge & footer hint
+      // Update connection icon & tooltip
       function updateDatabaseStatusUI() {
         if (state.dbConnected) {
-          els.dbStatusLabel.textContent = 'ฐานข้อมูล: เชื่อมต่อแล้ว (Real-Time)';
+          const connectedTitle = 'เชื่อมต่อฐานข้อมูลแล้ว (Real-Time)';
+          els.dbStatusLabel.textContent = connectedTitle;
+          els.openDbConfigBtn.title = connectedTitle;
+          els.openDbConfigBtn.setAttribute('aria-label', connectedTitle);
           els.openDbConfigBtn.className =
-            'inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-100 text-xs sm:text-sm font-semibold border border-emerald-300/40 transition shrink-0';
+            'relative inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-200 border border-emerald-300/40 transition shrink-0';
+          if (els.dbStatusIconWrap) {
+            els.dbStatusIconWrap.innerHTML = '<i data-lucide="cloud" class="w-4 h-4 sm:w-5 sm:h-5 text-emerald-300"></i>';
+          }
+          if (els.dbStatusDot) {
+            els.dbStatusDot.className = 'absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-pea-deep';
+          }
           if (els.footerDbHint) {
-            els.footerDbHint.textContent = 'ซิงก์ข้อมูลกับ Firebase Realtime Database อัตโนมัติ';
+            els.footerDbHint.title = connectedTitle;
+          }
+          if (els.footerDbIconWrap) {
+            els.footerDbIconWrap.innerHTML = '<i data-lucide="cloud" class="w-4 h-4 text-emerald-400"></i>';
           }
         } else {
-          els.dbStatusLabel.textContent = 'ฐานข้อมูล: โหมดสำรองในเครื่อง';
+          const offlineTitle = 'ออฟไลน์ (ใช้ข้อมูลสำรองในเครื่อง)';
+          els.dbStatusLabel.textContent = offlineTitle;
+          els.openDbConfigBtn.title = offlineTitle;
+          els.openDbConfigBtn.setAttribute('aria-label', offlineTitle);
           els.openDbConfigBtn.className =
-            'inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold border border-white/20 transition shrink-0';
+            'relative inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/15 hover:bg-white/25 text-purple-200 border border-white/20 transition shrink-0';
+          if (els.dbStatusIconWrap) {
+            els.dbStatusIconWrap.innerHTML = '<i data-lucide="cloud-off" class="w-4 h-4 sm:w-5 sm:h-5 text-amber-300"></i>';
+          }
+          if (els.dbStatusDot) {
+            els.dbStatusDot.className = 'absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-pea-deep';
+          }
           if (els.footerDbHint) {
-            els.footerDbHint.textContent = 'โหมดสำรองในเครื่อง (กำลังรอเชื่อมต่อฐานข้อมูลกลาง)';
+            els.footerDbHint.title = offlineTitle;
+          }
+          if (els.footerDbIconWrap) {
+            els.footerDbIconWrap.innerHTML = '<i data-lucide="cloud-off" class="w-4 h-4 text-amber-300"></i>';
           }
         }
         refreshIcons();
