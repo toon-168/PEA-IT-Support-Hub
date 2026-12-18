@@ -177,14 +177,14 @@
             โหมดดูอย่างเดียว
           </span>
 
-          <!-- Cloud Database Config Button -->
+          <!-- Cloud Database Status / Config Button -->
           <button
             id="openDbConfigBtn"
             type="button"
-            class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold border border-white/20 transition shrink-0"
+            class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-100 text-xs sm:text-sm font-semibold border border-emerald-300/40 transition shrink-0"
           >
             <i data-lucide="database" class="w-4 h-4 text-amber-300 shrink-0"></i>
-            <span id="dbStatusLabel">ฐานข้อมูล: ออฟไลน์</span>
+            <span id="dbStatusLabel">ฐานข้อมูล: กำลังเชื่อมต่อ...</span>
           </button>
 
           <!-- Admin-only Add Guide Button -->
@@ -338,13 +338,13 @@
         <span><strong>PEA IT Support</strong> — พัฒนาโดย : แผนกปฏิบัติการดิจิทัล (ผปด.)</span>
       </div>
       <div id="footerDbHint" class="text-purple-300">
-        โหมดสำรองในเครื่อง (กดปุ่ม "ฐานข้อมูล" เพื่อเชื่อมต่อ Cloud แบบเรียลไทม์)
+        เชื่อมต่อ Firebase Realtime Database อัตโนมัติ (c3-it-support-hub)
       </div>
     </div>
   </footer>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 0: Cloud Database Configuration Modal (Firebase Firestore)     -->
+  <!-- MODAL 0: Cloud Database Status & URL Info Modal (Realtime Database)   -->
   <!-- ===================================================================== -->
   <div
     id="dbConfigModal"
@@ -357,7 +357,7 @@
       <div class="bg-gradient-to-r from-pea-deep to-pea-primary text-white p-5 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
           <i data-lucide="database" class="w-5 h-5 text-amber-300"></i>
-          <h2 id="dbConfigModalTitle" class="text-lg font-bold">เชื่อมต่อฐานข้อมูลกลาง (Real-Time)</h2>
+          <h2 id="dbConfigModalTitle" class="text-lg font-bold">สถานะฐานข้อมูล Firebase Realtime Database</h2>
         </div>
         <button id="closeDbConfigModalBtn" type="button" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 transition">
           <i data-lucide="x" class="w-5 h-5"></i>
@@ -365,20 +365,20 @@
       </div>
 
       <form id="dbConfigForm" class="p-5 sm:p-6 space-y-4 max-h-[82vh] overflow-y-auto">
-        <div class="p-3.5 rounded-2xl bg-purple-50 border border-purple-100 text-xs sm:text-sm text-gray-700 leading-relaxed">
-          วางค่า <strong class="text-pea-deep">firebaseConfig</strong> (รูปแบบ JSON หรือ object จาก Firebase Console) เพื่อให้ระบบบันทึกคู่มือลงฐานข้อมูลและซิงก์ข้อมูลแบบเรียลไทม์ให้ทุกคนเห็นตรงกัน
+        <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950 leading-relaxed">
+          ระบบเชื่อมต่อกับฐานข้อมูลหลักอัตโนมัติทันทีที่เปิดเว็บไซต์ ไม่ต้องคัดลอก URL หรือกดปุ่มซิงค์เอง ทุกการเพิ่ม แก้ไข ลบ และยอดเข้าชมจะอัปเดตแบบ Real-Time ทันที
         </div>
 
         <div>
           <label for="firebaseConfigInput" class="block text-sm font-semibold text-pea-deep mb-1">
-            Firebase Configuration
+            Firebase Realtime Database URL (ฝังค่าอัตโนมัติ)
           </label>
-          <textarea
+          <input
             id="firebaseConfigInput"
-            rows="6"
-            placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}'
-            class="w-full rounded-xl border border-purple-200 px-3.5 py-2.5 text-xs font-mono focus:outline-none focus:border-pea-primary focus:ring-2 focus:ring-pea-vibrant/25"
-          ></textarea>
+            type="url"
+            value="https://c3-it-support-hub-default-rtdb.asia-southeast1.firebasedatabase.app"
+            class="w-full rounded-xl border border-purple-200 px-3.5 py-2.5 text-xs sm:text-sm font-mono bg-purple-50/50 text-pea-deep focus:outline-none focus:border-pea-primary focus:ring-2 focus:ring-pea-vibrant/25"
+          />
           <p id="dbConfigError" class="hidden text-xs text-rose-600 font-medium mt-1.5"></p>
         </div>
 
@@ -386,9 +386,9 @@
           <button
             id="disconnectDbBtn"
             type="button"
-            class="px-3.5 py-2 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs sm:text-sm font-semibold transition"
+            class="px-3.5 py-2 rounded-xl border border-purple-200 text-pea-primary hover:bg-purple-50 text-xs sm:text-sm font-semibold transition"
           >
-            ยกเลิกการเชื่อมต่อ Cloud
+            รีเซ็ตกลับเป็นค่าเริ่มต้น
           </button>
 
           <div class="flex items-center gap-2">
@@ -403,7 +403,7 @@
               type="submit"
               class="px-5 py-2 rounded-xl bg-gradient-to-r from-pea-primary to-pea-magenta text-white text-sm font-semibold shadow hover:opacity-95 transition"
             >
-              เชื่อมต่อและซิงก์ทันที
+              บันทึกและเชื่อมต่อใหม่
             </button>
           </div>
         </div>
@@ -834,24 +834,25 @@
     <span id="toastMessage"></span>
   </div>
 
-  <!-- Application Logic (Real-Time Firestore + LocalStorage Fallback)      -->
-  <!-- ===================================================================== -->
+  <!-- Application Logic (Auto Real-Time Firebase Realtime Database + Local Fallback) -->
   <script type="module">
     import { initializeApp, getApps, deleteApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
-    import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
     import {
-      getFirestore,
-      collection,
-      doc,
-      setDoc,
-      updateDoc,
-      deleteDoc,
-      onSnapshot,
-      increment,
-    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+      getDatabase,
+      ref,
+      set,
+      update,
+      remove,
+      onValue,
+      runTransaction,
+    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js';
 
     (function () {
       'use strict';
+
+      // Default embedded Firebase Realtime Database URL (auto-connects without manual setup)
+      const DEFAULT_RTDB_URL = 'https://c3-it-support-hub-default-rtdb.asia-southeast1.firebasedatabase.app';
+      const RTDB_GUIDES_PATH = 'pea_it_support_guides';
 
       // Category metadata configuration
       const CATEGORIES = [
@@ -913,8 +914,8 @@
         },
         {
           id: 'pc-slow-freeze',
-          views: 0,
           category: 'pc',
+          views: 0,
           title: 'เครื่อง PC ช้า ค้าง หรือเปิดโปรแกรมตอบสนองล่าช้า',
           severity: 'ปานกลาง',
           tags: ['ค้าง', 'ช้า', 'cpu', 'ram', 'disk 100', 'task manager', 'พื้นที่เต็ม'],
@@ -930,8 +931,8 @@
         },
         {
           id: 'nb-not-charging',
-          views: 0,
           category: 'notebook',
+          views: 0,
           title: 'Notebook เสียบสายชาร์จแล้วแบตเตอรี่ไม่เพิ่ม หรือไม่รับไฟ',
           severity: 'เร่งด่วน',
           tags: ['แบตเตอรี่', 'ชาร์จไม่เข้า', 'อะแดปเตอร์', 'ไฟไม่เข้า', 'battery report'],
@@ -942,13 +943,13 @@
             'ทำ Hard Reset / EC Reset โดยถอดสายชาร์จ กดปุ่ม Power ค้างไว้ 15-20 วินาที แล้วเสียบสายชาร์จทดสอบเปิดเครื่อง',
             'ตรวจสอบสถานะสุขภาพแบตเตอรี่ผ่านรายงาน Battery Report ของ Windows',
           ],
-          command: 'powercfg /batteryreport /output "%USERPROFILE%\\Desktop\\battery-report.html"',
+          command: 'powercfg /batteryreport /output "%USERPROFILE%\\Desktop\battery-report.html"',
           escalate: 'หากเปลี่ยนเต้ารับและทำ EC Reset แล้วไม่หาย ให้ทดสอบกับอะแดปเตอร์สำรองที่สเปกตรงกัน เพื่อแยกแยะระหว่างอะแดปเตอร์เสียหรือแบตเตอรี่/บอร์ดชาร์จเสีย',
         },
         {
           id: 'nb-wifi-toggle-fn',
-          views: 0,
           category: 'notebook',
+          views: 0,
           title: 'Notebook ปุ่มลัด Fn / Wi-Fi / เสียง ไม่ทำงานตามที่กด',
           severity: 'เบื้องต้น',
           tags: ['fn lock', 'ปุ่มลัด', 'คีย์บอร์ด', 'airplane mode', 'เสียงไม่ออก', 'device manager'],
@@ -963,8 +964,8 @@
         },
         {
           id: 'printer-stuck-queue',
-          views: 0,
           category: 'printer',
+          views: 0,
           title: 'สั่งพิมพ์แล้วงานค้างในคิว (Print Queue) เครื่องพิมพ์ไม่ยอมพิมพ์',
           severity: 'เร่งด่วน',
           tags: ['ปริ้นไม่ออก', 'งานค้าง', 'spooler', 'print queue', 'error printing'],
@@ -980,8 +981,8 @@
         },
         {
           id: 'printer-faded-lines',
-          views: 0,
           category: 'printer',
+          views: 0,
           title: 'งานพิมพ์จาง มีเส้นขวาง หรือหมึกพิมพ์ไม่สม่ำเสมอ',
           severity: 'ปานกลาง',
           tags: ['พิมพ์จาง', 'เส้นขวาง', 'หมึก', 'โทนเนอร์', 'หัวพิมพ์ตัน', 'nozzle'],
@@ -996,8 +997,8 @@
         },
         {
           id: 'net-no-internet',
-          views: 0,
           category: 'internet',
+          views: 0,
           title: 'เชื่อมต่อ Wi-Fi หรือสาย LAN ได้ แต่เข้าเว็บไซต์/ระบบงานไม่ได้',
           severity: 'เร่งด่วน',
           tags: ['เน็ตหลุด', 'เข้าเว็บไม่ได้', 'lan', 'dns', 'ipconfig', 'no internet'],
@@ -1012,8 +1013,8 @@
         },
         {
           id: 'net-wifi-disconnect',
-          views: 0,
           category: 'internet',
+          views: 0,
           title: 'Wi-Fi หลุดบ่อย หรือสัญญาณอ่อนเฉพาะบางจุด',
           severity: 'ปานกลาง',
           tags: ['wi-fi', 'ไวไฟหลุด', 'สัญญาณอ่อน', 'access point', 'netsh'],
@@ -1031,8 +1032,7 @@
       const STORAGE_KEY = 'pea_it_support_guides_v2';
       const ROLE_STORAGE_KEY = 'pea_it_support_role_v1';
       const ADMIN_ACCOUNT_STORAGE_KEY = 'pea_it_support_admin_account_v1';
-      const FB_CONFIG_STORAGE_KEY = 'pea_it_support_firebase_config_v1';
-      const FIRESTORE_COLLECTION = 'pea_it_support_guides';
+      const RTDB_URL_STORAGE_KEY = 'pea_it_support_rtdb_url_v1';
       const ADMIN_USERNAME = 'admin';
       const ADMIN_ACCOUNTS = {
         '503481': { label: 'Admin Account #1 (รหัส 503481)', code: 'แอดมิน พี่ตูน(บ้านแพ้ว)' },
@@ -1050,7 +1050,8 @@
         editingGuideId: null,
         completedSteps: new Set(),
         dbConnected: false,
-        firestore: null,
+        rtdbUrl: DEFAULT_RTDB_URL,
+        database: null,
         unsubscribeGuides: null,
       };
 
@@ -1170,9 +1171,22 @@
           .filter(Boolean);
       }
 
-      // Load guides & role from localStorage with safe fallback
+      // Normalize Firebase Realtime Database URL
+      function normalizeRtdbUrl(rawUrl) {
+        const cleaned = String(rawUrl || '').trim().replace(/\/+$/, '');
+        if (!cleaned) return '';
+        if (!/^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)*\.firebasedatabase\.app$/i.test(cleaned)) {
+          return '';
+        }
+        return cleaned;
+      }
+
+      // Load guides, role & RTDB URL from localStorage with safe fallback
       function loadGuides() {
         try {
+          const savedRtdbUrl = normalizeRtdbUrl(localStorage.getItem(RTDB_URL_STORAGE_KEY));
+          state.rtdbUrl = savedRtdbUrl || DEFAULT_RTDB_URL;
+
           const savedRole = localStorage.getItem(ROLE_STORAGE_KEY);
           const savedAdminCode = localStorage.getItem(ADMIN_ACCOUNT_STORAGE_KEY);
           if (savedRole === 'admin' && ADMIN_ACCOUNTS[savedAdminCode]) {
@@ -1210,7 +1224,6 @@
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state.guides));
         } catch (err) {
           console.error('Failed to save guides to storage:', err);
-          showToast('ไม่สามารถบันทึกข้อมูลลงเครื่องได้');
         }
       }
 
@@ -1228,49 +1241,31 @@
         }
       }
 
-      // Parse JS object literal or JSON string for firebaseConfig
-      function parseFirebaseConfigInput(rawText) {
-        const cleaned = String(rawText || '').trim();
-        if (!cleaned) return null;
-
-        try {
-          return JSON.parse(cleaned);
-        } catch (_jsonErr) {
-          // Support JS object notation pasted directly from Firebase Console
-          const normalized = cleaned
-            .replace(/^(const|let|var)\s+firebaseConfig\s*=\s*/i, '')
-            .replace(/;\s*$/, '')
-            .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
-            .replace(/'/g, '"')
-            .replace(/,\s*([}\]])/g, '$1');
-          return JSON.parse(normalized);
-        }
-      }
-
       // Update connection badge & footer hint
       function updateDatabaseStatusUI() {
         if (state.dbConnected) {
-          els.dbStatusLabel.textContent = 'ฐานข้อมูล: เชื่อมต่อแล้ว';
+          els.dbStatusLabel.textContent = 'ฐานข้อมูล: เชื่อมต่อแล้ว (Real-Time)';
           els.openDbConfigBtn.className =
             'inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-100 text-xs sm:text-sm font-semibold border border-emerald-300/40 transition shrink-0';
           if (els.footerDbHint) {
-            els.footerDbHint.textContent = 'ซิงก์ข้อมูลคู่มือกับฐานข้อมูลแบบเรียลไทม์';
+            els.footerDbHint.textContent = 'ซิงก์ข้อมูลกับ Firebase Realtime Database อัตโนมัติ';
           }
         } else {
-          els.dbStatusLabel.textContent = 'ฐานข้อมูล: ออฟไลน์';
+          els.dbStatusLabel.textContent = 'ฐานข้อมูล: โหมดสำรองในเครื่อง';
           els.openDbConfigBtn.className =
             'inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold border border-white/20 transition shrink-0';
           if (els.footerDbHint) {
-            els.footerDbHint.textContent = 'โหมดสำรองในเครื่อง (กดปุ่ม "ฐานข้อมูล" เพื่อเชื่อมต่อ Cloud แบบเรียลไทม์)';
+            els.footerDbHint.textContent = 'โหมดสำรองในเครื่อง (กำลังรอเชื่อมต่อฐานข้อมูลกลาง)';
           }
         }
         refreshIcons();
       }
 
-      // Connect to Firebase Firestore and subscribe to real-time updates
-      async function connectFirestore(configObj, showSuccessToast = true) {
-        if (!configObj || !configObj.apiKey || !configObj.projectId) {
-          throw new Error('กรุณาระบุ apiKey และ projectId ใน Firebase Configuration ให้ครบถ้วน');
+      // Auto-connect to Firebase Realtime Database using databaseURL directly (no manual copy/paste needed)
+      async function connectRealtimeDatabase(databaseURL, showSuccessToast = false) {
+        const cleanUrl = normalizeRtdbUrl(databaseURL);
+        if (!cleanUrl) {
+          throw new Error('รูปแบบ URL ของ Firebase Realtime Database ไม่ถูกต้อง');
         }
 
         if (typeof state.unsubscribeGuides === 'function') {
@@ -1282,53 +1277,57 @@
           await deleteApp(existingApp);
         }
 
-        const app = initializeApp(configObj);
-        const auth = getAuth(app);
-        await signInAnonymously(auth);
+        const app = initializeApp({ databaseURL: cleanUrl });
+        const db = getDatabase(app);
+        state.database = db;
+        state.rtdbUrl = cleanUrl;
 
-        const db = getFirestore(app);
-        state.firestore = db;
-        state.dbConnected = true;
-        updateDatabaseStatusUI();
-
-        const guidesCol = collection(db, FIRESTORE_COLLECTION);
-        state.unsubscribeGuides = onSnapshot(
-          guidesCol,
+        const guidesRef = ref(db, RTDB_GUIDES_PATH);
+        state.unsubscribeGuides = onValue(
+          guidesRef,
           (snapshot) => {
-            const remoteGuides = [];
-            snapshot.forEach((docSnap) => {
-              const data = docSnap.data() || {};
-              remoteGuides.push({
-                id: data.id || docSnap.id,
-                category: data.category || 'pc',
-                views: Number.isFinite(Number(data.views)) ? Math.max(0, Math.floor(Number(data.views))) : 0,
-                title: data.title || '',
-                severity: data.severity || 'ปานกลาง',
-                tags: Array.isArray(data.tags) ? data.tags : parseTags(data.tags),
-                symptom: data.symptom || '',
-                steps: Array.isArray(data.steps) ? data.steps : [],
-                command: data.command || '',
-                createdByPasswordCode: data.createdByPasswordCode || '',
-                updatedByPasswordCode: data.updatedByPasswordCode || '',
-                updatedAt: data.updatedAt || '',
-                escalate:
-                  data.escalate ||
-                  'หากดำเนินการตามขั้นตอนแล้วยังไม่สำเร็จ สามารถแจ้งซ่อมผ่าน PEA Service Desk 9960 ได้ทันที',
-              });
-            });
+            state.dbConnected = true;
+            updateDatabaseStatusUI();
 
-            if (remoteGuides.length > 0) {
-              remoteGuides.sort((a, b) => String(b.updatedAt || b.id).localeCompare(String(a.updatedAt || a.id)));
-              state.guides = remoteGuides;
-              saveGuides();
-            } else if (state.role === 'admin') {
-              // Seed default guides into Firestore when collection is initially empty
-              DEFAULT_GUIDES.forEach((g) => {
-                setDoc(doc(db, FIRESTORE_COLLECTION, g.id), {
-                  ...g,
-                  updatedAt: new Date().toISOString(),
-                }).catch((err) => console.error('Seed error:', err));
+            const rawVal = snapshot.val();
+            if (rawVal && typeof rawVal === 'object') {
+              const remoteGuides = Object.entries(rawVal).map(([key, item]) => {
+                const data = item || {};
+                return {
+                  id: data.id || key,
+                  category: data.category || 'pc',
+                  views: Number.isFinite(Number(data.views)) ? Math.max(0, Math.floor(Number(data.views))) : 0,
+                  title: data.title || '',
+                  severity: data.severity || 'ปานกลาง',
+                  tags: Array.isArray(data.tags) ? data.tags : parseTags(data.tags),
+                  symptom: data.symptom || '',
+                  steps: Array.isArray(data.steps) ? data.steps : [],
+                  command: data.command || '',
+                  createdByPasswordCode: data.createdByPasswordCode || '',
+                  updatedByPasswordCode: data.updatedByPasswordCode || '',
+                  updatedAt: data.updatedAt || '',
+                  escalate:
+                    data.escalate ||
+                    'หากดำเนินการตามขั้นตอนแล้วยังไม่สำเร็จ สามารถแจ้งซ่อมผ่าน PEA Service Desk 9960 ได้ทันที',
+                };
               });
+
+              if (remoteGuides.length > 0) {
+                remoteGuides.sort((a, b) => String(b.updatedAt || b.id).localeCompare(String(a.updatedAt || a.id)));
+                state.guides = remoteGuides;
+                saveGuides();
+              }
+            } else {
+              // Seed initial default guides automatically on first connection when DB is empty
+              const seedMap = {};
+              DEFAULT_GUIDES.forEach((g) => {
+                seedMap[g.id] = {
+                  ...g,
+                  views: Number(g.views) || 0,
+                  updatedAt: new Date().toISOString(),
+                };
+              });
+              set(guidesRef, seedMap).catch((err) => console.error('Initial RTDB seed error:', err));
             }
 
             renderCategories();
@@ -1341,44 +1340,44 @@
             }
           },
           (err) => {
-            console.error('Firestore listener error:', err);
+            console.error('Firebase Realtime Database listener error:', err);
             state.dbConnected = false;
             updateDatabaseStatusUI();
-            showToast('การเชื่อมต่อฐานข้อมูลขัดข้อง ใช้งานข้อมูลในเครื่องชั่วคราว');
           }
         );
 
         if (showSuccessToast) {
-          showToast('เชื่อมต่อฐานข้อมูลแบบเรียลไทม์เรียบร้อยแล้ว');
+          showToast('เชื่อมต่อฐานข้อมูลแบบ Real-Time เรียบร้อยแล้ว');
         }
       }
 
-      // Persist a single guide to Firestore (and local backup)
+      // Persist a single guide to Firebase Realtime Database (and local backup)
       async function persistGuideToDatabase(guide) {
         saveGuides();
-        if (!state.dbConnected || !state.firestore) return;
+        if (!state.database) return;
 
         try {
           const payload = {
             ...guide,
+            views: Number.isFinite(Number(guide.views)) ? Math.max(0, Math.floor(Number(guide.views))) : 0,
             updatedAt: new Date().toISOString(),
           };
-          await setDoc(doc(state.firestore, FIRESTORE_COLLECTION, guide.id), payload);
+          await set(ref(state.database, `${RTDB_GUIDES_PATH}/${guide.id}`), payload);
         } catch (err) {
-          console.error('Failed to sync guide to Firestore:', err);
-          showToast('บันทึกในเครื่องแล้ว แต่ซิงก์ขึ้นฐานข้อมูลไม่สำเร็จ (ตรวจสอบสิทธิ์ Firestore)');
+          console.error('Failed to sync guide to Realtime Database:', err);
+          showToast('บันทึกในเครื่องแล้ว แต่ซิงก์ขึ้นฐานข้อมูลไม่สำเร็จ (ตรวจสอบ Rules ใน Firebase)');
         }
       }
 
-      // Delete a single guide from Firestore (and local backup)
+      // Delete a single guide from Firebase Realtime Database (and local backup)
       async function removeGuideFromDatabase(guideId) {
         saveGuides();
-        if (!state.dbConnected || !state.firestore) return;
+        if (!state.database) return;
 
         try {
-          await deleteDoc(doc(state.firestore, FIRESTORE_COLLECTION, guideId));
+          await remove(ref(state.database, `${RTDB_GUIDES_PATH}/${guideId}`));
         } catch (err) {
-          console.error('Failed to delete guide from Firestore:', err);
+          console.error('Failed to delete guide from Realtime Database:', err);
           showToast('ลบในเครื่องแล้ว แต่ลบจากฐานข้อมูลไม่สำเร็จ');
         }
       }
@@ -1386,11 +1385,7 @@
       function openDbConfigModal() {
         els.dbConfigError.classList.add('hidden');
         els.dbConfigError.textContent = '';
-        try {
-          els.firebaseConfigInput.value = localStorage.getItem(FB_CONFIG_STORAGE_KEY) || '';
-        } catch (_e) {
-          els.firebaseConfigInput.value = '';
-        }
+        els.firebaseConfigInput.value = state.rtdbUrl || DEFAULT_RTDB_URL;
         els.dbConfigModal.classList.remove('hidden');
         els.dbConfigModal.classList.add('flex');
         refreshIcons();
@@ -1405,32 +1400,28 @@
         e.preventDefault();
         els.dbConfigError.classList.add('hidden');
         try {
-          const parsedConfig = parseFirebaseConfigInput(els.firebaseConfigInput.value);
-          if (!parsedConfig) {
-            throw new Error('กรุณากรอกข้อมูล Firebase Configuration ก่อนเชื่อมต่อ');
+          const cleanUrl = normalizeRtdbUrl(els.firebaseConfigInput.value);
+          if (!cleanUrl) {
+            throw new Error('กรุณากรอก URL ของ Firebase Realtime Database ให้ถูกต้อง (เช่น https://...firebasedatabase.app)');
           }
-          localStorage.setItem(FB_CONFIG_STORAGE_KEY, JSON.stringify(parsedConfig, null, 2));
-          await connectFirestore(parsedConfig, true);
+          try {
+            localStorage.setItem(RTDB_URL_STORAGE_KEY, cleanUrl);
+          } catch (_e) {}
+          await connectRealtimeDatabase(cleanUrl, true);
           closeDbConfigModal();
         } catch (err) {
-          els.dbConfigError.textContent = err?.message || 'รูปแบบ Firebase Configuration ไม่ถูกต้อง';
+          els.dbConfigError.textContent = err?.message || 'ไม่สามารถเชื่อมต่อฐานข้อมูลได้';
           els.dbConfigError.classList.remove('hidden');
         }
       }
 
-      async function handleDisconnectDb() {
-        if (typeof state.unsubscribeGuides === 'function') {
-          state.unsubscribeGuides();
-          state.unsubscribeGuides = null;
-        }
-        state.firestore = null;
-        state.dbConnected = false;
+      async function handleResetDefaultDb() {
         try {
-          localStorage.removeItem(FB_CONFIG_STORAGE_KEY);
+          localStorage.removeItem(RTDB_URL_STORAGE_KEY);
         } catch (_e) {}
-        updateDatabaseStatusUI();
+        els.firebaseConfigInput.value = DEFAULT_RTDB_URL;
+        await connectRealtimeDatabase(DEFAULT_RTDB_URL, true);
         closeDbConfigModal();
-        showToast('ยกเลิกการเชื่อมต่อฐานข้อมูล Cloud แล้ว');
       }
 
       // Update UI according to User (read-only) vs Admin (full CRUD) mode
@@ -1727,7 +1718,7 @@
         refreshIcons();
       }
 
-      // Increment view counter in local state + Firestore
+      // Increment view counter atomically in Firebase Realtime Database + local state
       async function incrementGuideViews(guide) {
         const nextViews = (Number(guide.views) || 0) + 1;
         guide.views = nextViews;
@@ -1738,25 +1729,20 @@
           els.detailViewsText.textContent = `เข้าชม ${nextViews.toLocaleString('th-TH')} ครั้ง`;
         }
 
-        if (state.dbConnected && state.firestore) {
+        if (state.database) {
           try {
-            await updateDoc(doc(state.firestore, FIRESTORE_COLLECTION, guide.id), {
-              views: increment(1),
+            const viewsRef = ref(state.database, `${RTDB_GUIDES_PATH}/${guide.id}/views`);
+            await runTransaction(viewsRef, (currentViews) => {
+              const numeric = Number(currentViews);
+              return (Number.isFinite(numeric) ? numeric : 0) + 1;
             });
-          } catch (_updateErr) {
-            // If document was not yet created in Firestore (e.g. default guide), upsert with current count
+          } catch (txErr) {
             try {
-              await setDoc(
-                doc(state.firestore, FIRESTORE_COLLECTION, guide.id),
-                {
-                  ...guide,
-                  views: nextViews,
-                  updatedAt: new Date().toISOString(),
-                },
-                { merge: true }
-              );
+              await update(ref(state.database, `${RTDB_GUIDES_PATH}/${guide.id}`), {
+                views: nextViews,
+              });
             } catch (syncErr) {
-              console.error('Failed to sync view count to Firestore:', syncErr);
+              console.error('Failed to sync view count to Realtime Database:', syncErr);
             }
           }
         }
@@ -2145,7 +2131,7 @@
           if (e.target === els.dbConfigModal) closeDbConfigModal();
         });
         els.dbConfigForm.addEventListener('submit', handleDbConfigSubmit);
-        els.disconnectDbBtn.addEventListener('click', handleDisconnectDb);
+        els.disconnectDbBtn.addEventListener('click', handleResetDefaultDb);
 
         // Admin auth modal events
         els.closeAdminAuthModalBtn.addEventListener('click', closeAdminAuthModal);
@@ -2200,7 +2186,7 @@
         });
       }
 
-      // Initialize app on DOM ready
+      // Initialize app on DOM ready and auto-connect to Firebase Realtime Database
       document.addEventListener('DOMContentLoaded', async () => {
         loadGuides();
         bindEvents();
@@ -2211,15 +2197,9 @@
         refreshIcons();
 
         try {
-          const savedConfigRaw = localStorage.getItem(FB_CONFIG_STORAGE_KEY);
-          if (savedConfigRaw) {
-            const parsedConfig = parseFirebaseConfigInput(savedConfigRaw);
-            if (parsedConfig) {
-              await connectFirestore(parsedConfig, false);
-            }
-          }
+          await connectRealtimeDatabase(state.rtdbUrl || DEFAULT_RTDB_URL, false);
         } catch (err) {
-          console.error('Auto-connect Firestore failed:', err);
+          console.error('Auto-connect Firebase Realtime Database failed:', err);
         }
       });
     })();
