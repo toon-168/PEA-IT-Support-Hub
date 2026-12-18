@@ -1,0 +1,2228 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PEA IT Support Hub — ศูนย์รวมวิธีแก้ปัญหา IT เบื้องต้น</title>
+
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Load Google Fonts: Prompt & Inter for crisp Thai + English legibility -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Load Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    // Configure Tailwind CSS with PEA-inspired Purple, Magenta, and Gold accents
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Prompt', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            pea: {
+              deep: '#2E073F',      // Deep royal purple
+              primary: '#7A1CAC',   // Signature PEA violet-purple
+              vibrant: '#AD49E1',   // Bright purple highlight
+              magenta: '#D91656',   // Energetic accent magenta/rose
+              gold: '#F59E0B',      // Subtle power/energy gold accent
+              soft: '#F8F4FC',      // Clean light lavender-tinted surface
+              card: '#FFFFFF',
+            },
+          },
+          boxShadow: {
+            'pea-sm': '0 4px 16px -2px rgba(122, 28, 172, 0.08)',
+            'pea-md': '0 12px 28px -6px rgba(46, 7, 63, 0.14)',
+            'pea-glow': '0 0 0 3px rgba(173, 73, 225, 0.25)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom smooth scrolling & subtle background pattern */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #f8f4fc;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(122, 28, 172, 0.06) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(217, 22, 86, 0.05) 0px, transparent 45%);
+      color: #1e1029;
+    }
+
+    /* Custom scrollbar for cleaner desktop experience */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f3eafb;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c59ee3;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7a1cac;
+    }
+
+    /* Smooth modal animation */
+    @keyframes modalPop {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .modal-animate {
+      animation: modalPop 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-pea-vibrant selection:text-white">
+
+  <!-- Top Utility Status Strip -->
+  <div class="bg-pea-deep text-purple-100 text-xs sm:text-sm py-2 px-3 sm:px-4 border-b border-purple-800/60 overflow-x-hidden">
+    <div class="max-w-7xl mx-auto flex flex-col xs:flex-row sm:flex-row items-start sm:items-center justify-between gap-1.5 sm:gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="inline-flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+        <span class="leading-snug">ศูนย์รวมวิธีแก้ไขปัญหาไอทีเบื้องต้น การไฟฟ้าส่วนภูมิภาค</span>
+      </div>
+      <div class="flex items-center gap-3 sm:gap-4 text-purple-200 shrink-0">
+        <span class="inline-flex items-center gap-1 font-medium text-white">
+          <i data-lucide="phone-call" class="w-3.5 h-3.5 text-pink-400 shrink-0"></i>
+          สายด่วนแจ้งปัญหา: <strong class="text-amber-300">9960</strong>
+        </span>
+        <a
+          href="https://servicedesk.pea.co.th/HEAT/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-semibold border border-white/20 transition shrink-0"
+        >
+          <span>แจ้งปัญหา</span>
+          <i data-lucide="external-link" class="w-3 h-3 text-amber-300"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header & Hero Search Section -->
+  <header class="bg-gradient-to-br from-pea-deep via-pea-primary to-fuchsia-900 text-white shadow-pea-md relative overflow-hidden">
+    <!-- Decorative geometric energy accents -->
+    <div class="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-pea-vibrant/25 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-pea-magenta/25 blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 lg:py-12 relative z-10">
+      <!-- Top Brand Bar -->
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6 sm:mb-8">
+        <div class="flex items-center gap-3 sm:gap-3.5 min-w-0">
+          <!-- Custom SVG Emblem inspired by electrical pulse & purple energy -->
+          <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center shadow-lg shrink-0">
+            <svg class="w-6 h-6 sm:w-8 sm:h-8 text-amber-300" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M18.5 3L7 17.5H15.5L13.5 29L25 14.5H16.5L18.5 3Z" fill="currentColor" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-amber-200 text-[11px] sm:text-xs font-medium mb-1">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5 shrink-0"></i>
+              Self-Service
+            </div>
+            <h1 class="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-white truncate">
+              PEA IT Support
+            </h1>
+          </div>
+        </div>
+
+        <!-- Role Mode Switcher & Admin Action Button -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 self-start md:self-center w-full md:w-auto">
+          <!-- Role Mode Toggle -->
+          <div class="inline-flex items-center p-1 rounded-xl bg-white/10 backdrop-blur-md border border-white/20">
+            <button
+              id="modeUserBtn"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold transition"
+            >
+              <i data-lucide="user" class="w-3.5 h-3.5"></i>
+              <span>User</span>
+            </button>
+            <button
+              id="modeAdminBtn"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold transition"
+            >
+              <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+              <span>Admin</span>
+            </button>
+          </div>
+
+          <span
+            id="roleStatusPill"
+            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold bg-white/15 text-purple-100 border border-white/15"
+          >
+            โหมดดูอย่างเดียว
+          </span>
+
+          <!-- Cloud Database Config Button -->
+          <button
+            id="openDbConfigBtn"
+            type="button"
+            class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold border border-white/20 transition shrink-0"
+          >
+            <i data-lucide="database" class="w-4 h-4 text-amber-300 shrink-0"></i>
+            <span id="dbStatusLabel">ฐานข้อมูล: ออฟไลน์</span>
+          </button>
+
+          <!-- Admin-only Add Guide Button -->
+          <button
+            id="openAddGuideBtn"
+            type="button"
+            class="hidden items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white text-pea-deep hover:bg-purple-50 font-semibold text-xs sm:text-sm shadow-md transition active:scale-95 w-full sm:w-auto"
+          >
+            <i data-lucide="plus-circle" class="w-4 h-4 text-pea-primary shrink-0"></i>
+            <span>เพิ่มคู่มือใหม่</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hero Prompt & Search Box -->
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-4 sm:mb-5 space-y-1 px-1">
+          <p class="text-base sm:text-xl font-semibold text-white leading-snug">
+            ติดปัญหาคอมพิวเตอร์ ปริ้นเตอร์ หรือเน็ตใช่ไหม?
+          </p>
+          <p class="text-xs sm:text-sm text-amber-200/95 leading-relaxed">
+            "ค้นหาวิธีแก้ไขปัญหาด้วยตนเองแบบ Step-by-Step ก่อนแจ้งซ่อม ช่วยประหยัดเวลาและทำงานต่อได้ทันที"
+          </p>
+        </div>
+
+        <label for="searchInput" class="sr-only">ค้นหาอาการเสีย แท็ก หรือวิธีแก้ปัญหา</label>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center bg-white rounded-2xl shadow-xl p-1.5 sm:p-2 gap-1.5 sm:gap-0 focus-within:ring-4 focus-within:ring-pea-vibrant/40 transition">
+          <div class="flex items-center flex-1 min-w-0">
+            <div class="pl-3 sm:pl-4 pr-2 text-pea-primary flex items-center pointer-events-none shrink-0">
+              <i data-lucide="search" class="w-5 h-5"></i>
+            </div>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="พิมพ์อาการเสีย เช่น จอฟ้า, ปริ้นไม่ออก, Wi-Fi หลุด, แบตไม่ชาร์จ..."
+              class="w-full bg-transparent text-gray-900 placeholder-gray-400 text-sm sm:text-base py-2.5 px-1.5 sm:px-2 focus:outline-none min-w-0"
+            />
+            <button
+              id="clearSearchBtn"
+              type="button"
+              title="ล้างคำค้นหา"
+              class="hidden items-center justify-center p-2 rounded-xl text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition mr-1 shrink-0"
+            >
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <button
+            id="searchSubmitBtn"
+            type="button"
+            class="w-full sm:w-auto px-5 sm:px-6 py-2.5 rounded-xl bg-gradient-to-r from-pea-primary to-pea-magenta hover:opacity-95 text-white font-medium text-sm sm:text-base shadow transition shrink-0"
+          >
+            ค้นหา
+          </button>
+        </div>
+
+        <!-- Popular Quick Tags -->
+        <div class="mt-3.5 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 text-xs">
+          <span class="text-purple-200 w-full sm:w-auto text-center sm:text-left mb-0.5 sm:mb-0">คำยอดฮิต:</span>
+          <button type="button" data-quick-tag="ปริ้นไม่ออก" class="quick-tag px-3 py-1.5 sm:py-1 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/15 transition">ปริ้นไม่ออก</button>
+          <button type="button" data-quick-tag="Wi-Fi" class="quick-tag px-3 py-1.5 sm:py-1 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/15 transition">Wi-Fi / LAN</button>
+          <button type="button" data-quick-tag="ค้าง" class="quick-tag px-3 py-1.5 sm:py-1 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/15 transition">เครื่องค้าง / ช้า</button>
+          <button type="button" data-quick-tag="แบตเตอรี่" class="quick-tag px-3 py-1.5 sm:py-1 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/15 transition">แบตเตอรี่ / ชาร์จ</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-6 sm:py-8 overflow-x-hidden">
+
+    <!-- Category Filter Cards (PC, Notebook, Printer, Internet + All) -->
+    <section aria-label="หมวดหมู่อุปกรณ์ IT" class="mb-6 sm:mb-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5 sm:mb-4">
+        <h2 class="text-base sm:text-lg font-bold text-pea-deep flex items-center gap-2">
+          <i data-lucide="layers" class="w-5 h-5 text-pea-primary shrink-0"></i>
+          <span>เลือกหมวดหมู่อุปกรณ์ที่พบปัญหา</span>
+        </h2>
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="totalViewsBadge" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-pea-deep bg-white border border-purple-200 px-3 py-1 rounded-full shadow-2xs">
+            <i data-lucide="eye" class="w-3.5 h-3.5 text-pea-primary"></i>
+            <span id="totalViewsText">ยอดเข้าชมรวม 0 ครั้ง</span>
+          </span>
+          <span id="resultCountBadge" class="text-xs sm:text-sm font-medium text-pea-primary bg-purple-100 px-3 py-1 rounded-full">
+            กำลังโหลด...
+          </span>
+        </div>
+      </div>
+
+      <div id="categoryGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-4">
+        <!-- Rendered dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- Quick Diagnostic Triage Banner (Helpful for Junior IT / End Users) -->
+    <section class="mb-6 sm:mb-8 rounded-2xl bg-white border border-purple-100 shadow-pea-sm p-4 sm:p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="flex items-start sm:items-center gap-3 sm:gap-3.5">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+          <i data-lucide="lightbulb" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+        </div>
+        <div class="min-w-0">
+          <h3 class="font-semibold text-pea-deep text-sm sm:text-base leading-snug">
+            หลักการแก้ปัญหาเบื้องต้น (First-Line Check) ก่อนแจ้งซ่อม
+          </h3>
+          <p class="text-xs sm:text-sm text-gray-600 mt-1 leading-relaxed">
+            ตรวจสอบสายสัญญาณ/ปลั๊กไฟ • ทดสอบ Restart อุปกรณ์ • เช็กสถานะ IP / Print Queue • จดข้อความ Error ที่แสดงบนหน้าจอ
+          </p>
+        </div>
+      </div>
+      <button
+        id="openChecklistBtn"
+        type="button"
+        class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-pea-primary font-semibold text-xs sm:text-sm border border-purple-200 transition shrink-0 w-full md:w-auto"
+      >
+        <i data-lucide="check-square" class="w-4 h-4 shrink-0"></i>
+        <span>เช็กลิสต์ตรวจเช็กด่วน</span>
+      </button>
+    </section>
+
+    <!-- Troubleshooting Guides List -->
+    <section aria-label="รายการวิธีแก้ปัญหา">
+      <div id="guidesGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
+        <!-- Cards rendered dynamically via JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-purple-100 shadow-pea-sm">
+        <div class="w-16 h-16 rounded-2xl bg-purple-100 text-pea-primary flex items-center justify-center mx-auto mb-4">
+          <i data-lucide="search-x" class="w-8 h-8"></i>
+        </div>
+        <h3 class="text-lg font-bold text-pea-deep mb-1">ไม่พบคู่มือที่ตรงกับคำค้นหา</h3>
+        <p class="text-sm text-gray-500 max-w-md mx-auto mb-5">
+          ลองเปลี่ยนคำค้นหาใหม่ เลือกหมวดหมู่อื่น หรือเพิ่มคู่มือวิธีแก้ปัญหาของคุณเองเข้าสู่ระบบ
+        </p>
+        <button
+          id="resetFiltersBtn"
+          type="button"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-pea-primary hover:bg-pea-deep text-white text-sm font-medium transition"
+        >
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+          <span>แสดงคู่มือทั้งหมด</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-pea-deep text-purple-200 mt-10 sm:mt-12 border-t border-purple-800/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-xs sm:text-sm text-center sm:text-left">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+        <span><strong>PEA IT Support</strong> — พัฒนาโดย : แผนกปฏิบัติการดิจิทัล (ผปด.)</span>
+      </div>
+      <div id="footerDbHint" class="text-purple-300">
+        โหมดสำรองในเครื่อง (กดปุ่ม "ฐานข้อมูล" เพื่อเชื่อมต่อ Cloud แบบเรียลไทม์)
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 0: Cloud Database Configuration Modal (Firebase Firestore)     -->
+  <!-- ===================================================================== -->
+  <div
+    id="dbConfigModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-pea-deep/70 backdrop-blur-sm overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="dbConfigModalTitle"
+  >
+    <div class="modal-animate bg-white w-full max-w-xl rounded-3xl shadow-2xl border border-purple-100 overflow-hidden my-auto">
+      <div class="bg-gradient-to-r from-pea-deep to-pea-primary text-white p-5 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="database" class="w-5 h-5 text-amber-300"></i>
+          <h2 id="dbConfigModalTitle" class="text-lg font-bold">เชื่อมต่อฐานข้อมูลกลาง (Real-Time)</h2>
+        </div>
+        <button id="closeDbConfigModalBtn" type="button" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="dbConfigForm" class="p-5 sm:p-6 space-y-4 max-h-[82vh] overflow-y-auto">
+        <div class="p-3.5 rounded-2xl bg-purple-50 border border-purple-100 text-xs sm:text-sm text-gray-700 leading-relaxed">
+          วางค่า <strong class="text-pea-deep">firebaseConfig</strong> (รูปแบบ JSON หรือ object จาก Firebase Console) เพื่อให้ระบบบันทึกคู่มือลงฐานข้อมูลและซิงก์ข้อมูลแบบเรียลไทม์ให้ทุกคนเห็นตรงกัน
+        </div>
+
+        <div>
+          <label for="firebaseConfigInput" class="block text-sm font-semibold text-pea-deep mb-1">
+            Firebase Configuration
+          </label>
+          <textarea
+            id="firebaseConfigInput"
+            rows="6"
+            placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}'
+            class="w-full rounded-xl border border-purple-200 px-3.5 py-2.5 text-xs font-mono focus:outline-none focus:border-pea-primary focus:ring-2 focus:ring-pea-vibrant/25"
+          ></textarea>
+          <p id="dbConfigError" class="hidden text-xs text-rose-600 font-medium mt-1.5"></p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+          <button
+            id="disconnectDbBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs sm:text-sm font-semibold transition"
+          >
+            ยกเลิกการเชื่อมต่อ Cloud
+          </button>
+
+          <div class="flex items-center gap-2">
+            <button
+              id="cancelDbConfigBtn"
+              type="button"
+              class="px-4 py-2 rounded-xl border border-gray-200 text-gray-600 hover:bg-gray-50 text-sm font-medium transition"
+            >
+              ปิด
+            </button>
+            <button
+              type="submit"
+              class="px-5 py-2 rounded-xl bg-gradient-to-r from-pea-primary to-pea-magenta text-white text-sm font-semibold shadow hover:opacity-95 transition"
+            >
+              เชื่อมต่อและซิงก์ทันที
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: Guide Detail & Step-by-Step Troubleshooting Modal            -->
+  <!-- ===================================================================== -->
+  <div
+    id="detailModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-pea-deep/70 backdrop-blur-sm overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="detailModalTitle"
+  >
+    <div class="modal-animate bg-white w-full max-w-2xl rounded-3xl shadow-2xl border border-purple-100 overflow-hidden my-auto">
+      <!-- Modal Header -->
+      <div class="bg-gradient-to-r from-pea-deep via-pea-primary to-fuchsia-800 text-white p-5 sm:p-6 flex items-start justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span id="detailCategoryBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-amber-200">
+              หมวดหมู่
+            </span>
+            <span id="detailSeverityBadge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-black/25 text-white">
+              ระดับความเร่งด่วน
+            </span>
+            <span id="detailViewsBadge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-white/15 text-purple-100">
+              <i data-lucide="eye" class="w-3.5 h-3.5 text-amber-300"></i>
+              <span id="detailViewsText">เข้าชม 0 ครั้ง</span>
+            </span>
+          </div>
+          <h2 id="detailModalTitle" class="text-lg sm:text-2xl font-bold leading-snug">
+            หัวข้อวิธีแก้ปัญหา
+          </h2>
+        </div>
+        <button
+          id="closeDetailModalBtn"
+          type="button"
+          class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition shrink-0"
+          aria-label="ปิดหน้าต่าง"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 sm:p-6 max-h-[75vh] overflow-y-auto space-y-5">
+        <!-- Symptom Summary -->
+        <div class="p-4 rounded-2xl bg-purple-50/90 border border-purple-100">
+          <div class="text-xs font-semibold uppercase tracking-wider text-pea-primary mb-1">อาการที่พบ / บริบทปัญหา</div>
+          <p id="detailSymptom" class="text-sm text-gray-700 leading-relaxed"></p>
+          <div id="detailTagsContainer" class="mt-3 flex flex-wrap gap-1.5">
+            <!-- Tags rendered dynamically -->
+          </div>
+          <div id="detailAuthorAudit" class="hidden mt-2.5 text-xs text-pea-primary font-medium flex items-center gap-1.5">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 shrink-0"></i>
+            <span id="detailAuthorAuditText"></span>
+          </div>
+        </div>
+
+        <!-- Step-by-step instructions -->
+        <div>
+          <div class="flex items-center justify-between mb-2.5">
+            <h3 class="text-sm sm:text-base font-bold text-pea-deep flex items-center gap-2">
+              <i data-lucide="list-checks" class="w-4 h-4 text-pea-primary"></i>
+              ขั้นตอนการตรวจสอบและแก้ไขเบื้องต้น
+            </h3>
+            <span id="stepProgressText" class="text-xs font-semibold text-pea-primary bg-purple-100 px-2.5 py-0.5 rounded-full">
+              ทำแล้ว 0 / 0 ขั้นตอน
+            </span>
+          </div>
+          <ol id="detailStepsList" class="space-y-2.5">
+            <!-- Steps rendered dynamically -->
+          </ol>
+        </div>
+
+        <!-- Optional Command / Technical Note Box -->
+        <div id="detailCommandBox" class="hidden rounded-2xl bg-pea-deep text-purple-100 p-4 border border-purple-800">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+              <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
+              คำสั่ง / โน้ตเทคนิค (CMD / PowerShell)
+            </span>
+            <button
+              id="copyCommandBtn"
+              type="button"
+              class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-white transition"
+            >
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span id="copyCommandLabel">คัดลอก</span>
+            </button>
+          </div>
+          <pre id="detailCommandText" class="text-xs sm:text-sm font-mono text-emerald-300 overflow-x-auto whitespace-pre-wrap break-all"></pre>
+        </div>
+
+        <!-- Escalation note + PEA Service Desk 9960 Button -->
+        <div class="rounded-2xl border border-amber-200 bg-amber-50/80 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3.5">
+          <div class="flex items-start gap-3">
+            <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+            <p id="detailEscalate" class="text-xs sm:text-sm text-amber-900"></p>
+          </div>
+          <a
+            href="https://servicedesk.pea.co.th/HEAT/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-pea-primary to-pea-magenta hover:opacity-95 text-white text-xs sm:text-sm font-semibold shadow-md transition shrink-0"
+          >
+            <i data-lucide="headphones" class="w-4 h-4 text-amber-200"></i>
+            <span>แจ้งซ่อม PEA Service Desk 9960</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5 opacity-90"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-5 sm:px-6 py-4 bg-purple-50/60 border-t border-purple-100 flex flex-wrap items-center justify-between gap-3">
+        <!-- Admin-only Edit & Delete Buttons -->
+        <div id="adminGuideActions" class="hidden flex-wrap items-center gap-2">
+          <button
+            id="editGuideBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-purple-100 hover:bg-purple-200 text-pea-deep text-xs sm:text-sm font-semibold transition"
+          >
+            <i data-lucide="pencil" class="w-4 h-4 text-pea-primary"></i>
+            <span>แก้ไขคู่มือ</span>
+          </button>
+          <button
+            id="deleteGuideBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-rose-600 hover:bg-rose-50 text-xs sm:text-sm font-semibold transition"
+          >
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+            <span>ลบคู่มือ</span>
+          </button>
+        </div>
+
+        <div class="ml-auto flex items-center gap-2">
+          <button
+            id="closeDetailModalBtnBottom"
+            type="button"
+            class="px-5 py-2.5 rounded-xl bg-pea-primary hover:bg-pea-deep text-white text-sm font-semibold transition"
+          >
+            เสร็จสิ้น
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: Add / Edit Troubleshooting Guide Modal (Admin Only)           -->
+  <!-- ===================================================================== -->
+  <div
+    id="addGuideModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-pea-deep/70 backdrop-blur-sm overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="addGuideModalTitle"
+  >
+    <div class="modal-animate bg-white w-full max-w-xl rounded-3xl shadow-2xl border border-purple-100 overflow-hidden my-auto">
+      <div class="bg-gradient-to-r from-pea-deep to-pea-primary text-white p-5 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="file-plus-2" class="w-5 h-5 text-amber-300"></i>
+          <h2 id="addGuideModalTitle" class="text-lg font-bold">เพิ่มคู่มือวิธีแก้ปัญหา IT ใหม่</h2>
+        </div>
+        <button id="closeAddModalBtn" type="button" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="addGuideForm" class="p-5 sm:p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+        <div>
+          <label for="guideTitle" class="block text-sm font-semibold text-pea-deep mb-1">ชื่อปัญหา / หัวข้อคู่มือ *</label>
+          <input
+            id="guideTitle"
+            type="text"
+            required
+            placeholder="เช่น เครื่องพิมพ์ขึ้น Error Paper Jam ทั้งที่ไม่มีกระดาษติด"
+            class="w-full rounded-xl border border-purple-200 px-3.5 py-2.5 text-sm focus:outline-none focus:border-pea-primary focus:ring-2 focus:ring-pea-vibrant/25"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="guideCategory" class="block text-sm font-semibold text-pea-deep mb-1">หมวดหมู่ *</label>
+            <select
+              id="guideCategory"
+              class="w-full rounded-xl border border-purple-200 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-pea-primary focus:ring-2 focus:ring-pea-vibrant/25"
+            >
+              <option value="pc">PC (คอมพิวเตอร์ตั้งโต๊ะ)</option>
+              <option value="notebook">Notebook (โน้ตบุ๊ก)</option>
+              <option value="printer">Printer (เครื่องพิมพ์)</option>
+              <option value="internet">Internet (เครือข่าย / Wi-Fi / LAN)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="guideSeverity" class="block text-sm font-semibold text-pea-deep mb-1">ระดับความเร่งด่วน</label>
+            <select
+              id="guideSeverity"
+              class="w-full rounded-xl border border-purple-200 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-pea-primary focus:ring-2 focus:ring-pea-vibrant/25"
+            >
+              <option value="ปานกลาง">ปานกลาง</option>
+              <option value="เร่งด่วน">เร่งด่วน</option>
+              <option value="เบื้องต้น">เบื้องต้น</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="guideTags" class="block text-sm font-semibold text-pea-deep mb-1">
+            แท็กคำค้นหา (คั่นด้วยเครื่องหมายจุลภาค ,)
+          </label>
+          <input
+            id="guideTags"
+            type="text"
+            placeholder="เช่น จอฟ้า, no signal, hdmi, การ์ดจอ, รีสตาร์ท"
+            class="w-full rounded-xl border border-purple-200 px-3.5 py-2.5 text-sm focus:outline-none focus:border-pea-primary focus:ring-2 focus:ring-pea-vibrant/25"
+          />
+        </div>
+
+        <div>
+          <label for="guideSymptom" class="block text-sm font-semibold text-pea-deep mb-1">อาการที่พบ *</label>
+          <textarea
+            id="guideSymptom"
+            rows="2"
+            required
+            placeholder="อธิบายอาการที่ผู้ใช้งานพบเห็น..."
+            class="w-full rounded-xl border border-purple-200 px-3.5 py-2 text-sm focus:outline-none focus:border-pea-primary focus:ring-2 focus:ring-pea-vibrant/25"
+          ></textarea>
+        </div>
+
+        <div>
+          <label for="guideSteps" class="block text-sm font-semibold text-pea-deep mb-1">
+            ขั้นตอนการแก้ปัญหา (แยกแต่ละขั้นตอนด้วยบรรทัดใหม่) *
+          </label>
+          <textarea
+            id="guideSteps"
+            rows="4"
+            required
+            placeholder="1. ปิดเครื่องพิมพ์และถอดปลั๊กไฟออก 30 วินาที&#10;2. เปิดฝาครอบตรวจเช็กเศษกระดาษหรือวัตถุแปลกปลอม&#10;3. เสียบปลั๊ก เปิดเครื่อง และทดสอบพิมพ์ Test Page"
+            class="w-full rounded-xl border border-purple-200 px-3.5 py-2 text-sm focus:outline-none focus:border-pea-primary focus:ring-2 focus:ring-pea-vibrant/25"
+          ></textarea>
+        </div>
+
+        <div>
+          <label for="guideCommand" class="block text-sm font-semibold text-pea-deep mb-1">
+            คำสั่ง CMD / PowerShell หรือโน้ตเทคนิค (ไม่บังคับ)
+          </label>
+          <input
+            id="guideCommand"
+            type="text"
+            placeholder="เช่น ipconfig /flushdns หรือ net stop spooler"
+            class="w-full rounded-xl border border-purple-200 px-3.5 py-2 text-sm font-mono focus:outline-none focus:border-pea-primary focus:ring-2 focus:ring-pea-vibrant/25"
+          />
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2.5">
+          <button
+            id="cancelAddGuideBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl border border-gray-200 text-gray-600 hover:bg-gray-50 text-sm font-medium transition"
+          >
+            ยกเลิก
+          </button>
+          <button
+            id="saveGuideSubmitBtn"
+            type="submit"
+            class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-pea-primary to-pea-magenta text-white text-sm font-semibold shadow hover:opacity-95 transition"
+          >
+            บันทึกคู่มือ
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: Admin PIN Verification Modal                                 -->
+  <!-- ===================================================================== -->
+  <div
+    id="adminAuthModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-pea-deep/70 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="adminAuthModalTitle"
+  >
+    <div class="modal-animate bg-white w-full max-w-md rounded-3xl shadow-2xl border border-purple-100 overflow-hidden">
+      <div class="bg-gradient-to-r from-pea-deep to-pea-primary text-white p-5 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="lock" class="w-5 h-5 text-amber-300"></i>
+          <h2 id="adminAuthModalTitle" class="text-lg font-bold">เข้าสู่โหมดผู้ดูแลระบบ (Admin)</h2>
+        </div>
+        <button id="closeAdminAuthModalBtn" type="button" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="adminAuthForm" class="p-5 sm:p-6 space-y-4">
+        <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+          โหมด <strong class="text-pea-deep">User</strong> สามารถค้นหาและดูคู่มือได้เท่านั้น ส่วนโหมด <strong class="text-pea-primary">Admin</strong> สามารถเพิ่ม แก้ไข หรือลบคู่มือได้
+        </p>
+
+        <div>
+          <label for="adminUserInput" class="block text-sm font-semibold text-pea-deep mb-1">
+            ชื่อผู้ใช้งาน (User Admin)
+          </label>
+          <input
+            id="adminUserInput"
+            type="text"
+            required
+            placeholder="กรอกชื่อผู้ใช้งาน: admin"
+            class="w-full rounded-xl border border-purple-200 px-3.5 py-2.5 text-sm focus:outline-none focus:border-pea-primary focus:ring-2 focus:ring-pea-vibrant/25"
+          />
+        </div>
+
+        <div>
+          <label for="adminPinInput" class="block text-sm font-semibold text-pea-deep mb-1">
+            รหัสผ่าน (Password สำหรับ Admin 2 บัญชี)
+          </label>
+          <input
+            id="adminPinInput"
+            type="password"
+            required
+            placeholder="กรอกรหัสผ่าน Admin"
+            class="w-full rounded-xl border border-purple-200 px-3.5 py-2.5 text-sm focus:outline-none focus:border-pea-primary focus:ring-2 focus:ring-pea-vibrant/25"
+          />
+          <p id="adminAuthError" class="hidden text-xs text-rose-600 font-medium mt-1.5">
+            ชื่อผู้ใช้งานหรือรหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง
+          </p>
+        </div>
+
+        <div class="pt-1 flex items-center justify-end gap-2">
+          <button
+            id="cancelAdminAuthBtn"
+            type="button"
+            class="px-4 py-2 rounded-xl border border-gray-200 text-gray-600 hover:bg-gray-50 text-sm font-medium transition"
+          >
+            ยกเลิก
+          </button>
+          <button
+            type="submit"
+            class="px-5 py-2 rounded-xl bg-gradient-to-r from-pea-primary to-pea-magenta text-white text-sm font-semibold shadow hover:opacity-95 transition"
+          >
+            ยืนยันโหมด Admin
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: Quick First-Line Diagnostic Checklist Modal                  -->
+  <!-- ===================================================================== -->
+  <div
+    id="checklistModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-pea-deep/70 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="checklistModalTitle"
+  >
+    <div class="modal-animate bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-purple-100 overflow-hidden">
+      <div class="bg-pea-deep text-white p-5 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="clipboard-check" class="w-5 h-5 text-amber-300"></i>
+          <h2 id="checklistModalTitle" class="text-lg font-bold">เช็กลิสต์ตรวจเช็กเบื้องต้น (60 วินาที)</h2>
+        </div>
+        <button id="closeChecklistModalBtn" type="button" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-3">
+        <p class="text-xs sm:text-sm text-gray-600 mb-2">
+          ใช้ตรวจสอบร่วมกับผู้ใช้งานก่อนยกระดับเคสให้ทีมระบบหรือฮาร์ดแวร์:
+        </p>
+
+        <label class="flex items-start gap-3 p-3 rounded-2xl bg-purple-50/70 hover:bg-purple-50 cursor-pointer border border-purple-100">
+          <input type="checkbox" class="quick-check mt-1 w-4 h-4 accent-pea-primary rounded" />
+          <span class="text-sm text-gray-800">ตรวจสอบปลั๊กไฟ UPS / อะแดปเตอร์ และไฟสถานะที่ตัวเครื่อง</span>
+        </label>
+
+        <label class="flex items-start gap-3 p-3 rounded-2xl bg-purple-50/70 hover:bg-purple-50 cursor-pointer border border-purple-100">
+          <input type="checkbox" class="quick-check mt-1 w-4 h-4 accent-pea-primary rounded" />
+          <span class="text-sm text-gray-800">ตรวจสอบสายจอ (HDMI/DP/VGA), สาย LAN หรือสาย USB ว่าเสียบแน่นสนิท</span>
+        </label>
+
+        <label class="flex items-start gap-3 p-3 rounded-2xl bg-purple-50/70 hover:bg-purple-50 cursor-pointer border border-purple-100">
+          <input type="checkbox" class="quick-check mt-1 w-4 h-4 accent-pea-primary rounded" />
+          <span class="text-sm text-gray-800">ทดลอง Restart เครื่อง (ไม่ใช่แค่ Sleep/ปิดจอ) เพื่อเคลียร์หน่วยความจำ</span>
+        </label>
+
+        <label class="flex items-start gap-3 p-3 rounded-2xl bg-purple-50/70 hover:bg-purple-50 cursor-pointer border border-purple-100">
+          <input type="checkbox" class="quick-check mt-1 w-4 h-4 accent-pea-primary rounded" />
+          <span class="text-sm text-gray-800">ถ่ายรูปหน้าจอ Error Code หรือข้อความแจ้งเตือนเก็บไว้เป็นหลักฐาน</span>
+        </label>
+
+        <div class="pt-3 flex items-center justify-between">
+          <button
+            id="resetChecklistBtn"
+            type="button"
+            class="text-xs font-semibold text-pea-primary hover:underline"
+          >
+            ล้างเครื่องหมายทั้งหมด
+          </button>
+          <button
+            id="closeChecklistModalBtnBottom"
+            type="button"
+            class="px-5 py-2 rounded-xl bg-pea-primary hover:bg-pea-deep text-white text-sm font-semibold transition"
+          >
+            ปิดหน้าต่าง
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner -->
+  <div
+    id="toastBanner"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-pea-deep text-white text-xs sm:text-sm font-medium shadow-xl border border-purple-700/70"
+  >
+    <i data-lucide="info" class="w-4 h-4 text-amber-300 shrink-0"></i>
+    <span id="toastMessage"></span>
+  </div>
+
+  <!-- Application Logic (Real-Time Firestore + LocalStorage Fallback)      -->
+  <!-- ===================================================================== -->
+  <script type="module">
+    import { initializeApp, getApps, deleteApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+    import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      increment,
+    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+
+    (function () {
+      'use strict';
+
+      // Category metadata configuration
+      const CATEGORIES = [
+        {
+          id: 'all',
+          label: 'ทั้งหมด',
+          sublabel: 'ทุกหมวดหมู่ IT',
+          icon: 'layout-grid',
+          badgeBg: 'bg-purple-100 text-pea-primary',
+        },
+        {
+          id: 'pc',
+          label: 'PC',
+          sublabel: 'คอมพิวเตอร์ตั้งโต๊ะ',
+          icon: 'monitor',
+          badgeBg: 'bg-violet-100 text-violet-800',
+        },
+        {
+          id: 'notebook',
+          label: 'Notebook',
+          sublabel: 'โน้ตบุ๊ก / แบตเตอรี่',
+          icon: 'laptop',
+          badgeBg: 'bg-fuchsia-100 text-fuchsia-800',
+        },
+        {
+          id: 'printer',
+          label: 'Printer',
+          sublabel: 'เครื่องพิมพ์ / สแกนเนอร์',
+          icon: 'printer',
+          badgeBg: 'bg-pink-100 text-pink-800',
+        },
+        {
+          id: 'internet',
+          label: 'Internet',
+          sublabel: 'Wi-Fi / LAN / IP',
+          icon: 'wifi',
+          badgeBg: 'bg-amber-100 text-amber-800',
+        },
+      ];
+
+      // Built-in practical IT Support troubleshooting guides
+      const DEFAULT_GUIDES = [
+        {
+          id: 'pc-no-display',
+          category: 'pc',
+          views: 0,
+          title: 'เปิดเครื่อง PC ติดแต่ไม่มีภาพขึ้นหน้าจอ (No Signal)',
+          severity: 'เร่งด่วน',
+          tags: ['no signal', 'จอดำ', 'ไม่มีภาพ', 'สายจอ', 'hdmi', 'displayport', 'แรม', 'ram'],
+          symptom: 'พัดลมเครื่องหมุนและมีไฟสถานะติด แต่หน้าจอมอนิเตอร์ขึ้น No Signal หรือจอดำสนิท',
+          steps: [
+            'ตรวจสอบสายสัญญาณภาพ (HDMI, DisplayPort หรือ VGA) ทั้งฝั่ง PC และมอนิเตอร์ว่าเสียบแน่นไม่หลวม และตรวจเช็กปุ่มเลือก Input Source ที่จอมอนิเตอร์',
+            'ทดลองเปลี่ยนสายสัญญาณหรือพอร์ตเชื่อมต่อบนการ์ดจอ/เมนบอร์ด และทดสอบกับหน้าจออื่นหากเป็นไปได้',
+            'ปิดเครื่อง ถอดปลั๊กไฟ กดปุ่ม Power ค้างไว้ 10 วินาทีเพื่อคายประจุไฟค้าง จากนั้นเปิดเครื่องใหม่อีกครั้ง',
+            'หากยังไม่มีภาพ ให้ถอดแรม (RAM) ออกมาทำความสะอาดหน้าสัมผัสด้วยยางลบดินสออย่างเบามือ แล้วใส่กลับให้แน่นสนิท',
+          ],
+          command: 'Win + Ctrl + Shift + B   # รีเซ็ต Driver การ์ดจอชั่วคราวขณะเปิดเครื่อง',
+          escalate: 'หากถอดใส่ RAM และเช็กสายแล้วยังไม่มีภาพ อาจเกิดจาก RAM เสีย, Mainboard หรือ Power Supply มีปัญหา ให้ส่งตรวจเช็กฮาร์ดแวร์',
+        },
+        {
+          id: 'pc-slow-freeze',
+          views: 0,
+          category: 'pc',
+          title: 'เครื่อง PC ช้า ค้าง หรือเปิดโปรแกรมตอบสนองล่าช้า',
+          severity: 'ปานกลาง',
+          tags: ['ค้าง', 'ช้า', 'cpu', 'ram', 'disk 100', 'task manager', 'พื้นที่เต็ม'],
+          symptom: 'เปิดไฟล์งานหรือเบราว์เซอร์แล้วค้างชั่วคราว Disk หรือ CPU วิ่งสูงผิดปกติ',
+          steps: [
+            'กด Ctrl + Shift + Esc เพื่อเปิด Task Manager และดูว่าโปรเซสใดใช้ CPU, Memory หรือ Disk สูงผิดปกติ',
+            'ปิดแท็บเบราว์เซอร์หรือโปรแกรมที่ไม่ได้ใช้งาน และยกเลิกโปรแกรมที่ไม่จำเป็นในแท็บ Startup',
+            'ตรวจสอบพื้นที่ว่างของไดรฟ์ C: หากเหลือน้อยกว่า 10-15% ให้ลบไฟล์ขยะหรือไฟล์ชั่วคราวออก',
+            'ทำการ Restart เครื่องแทนการ Shutdown เพื่อให้ระบบปฏิบัติการรีเฟรชบริการพื้นหลัง',
+          ],
+          command: 'cleanmgr /sagerun:1   # เปิดเครื่องมือล้างไฟล์ชั่วคราวของ Windows',
+          escalate: 'หากเครื่องยังช้ามากแม้ใช้งานน้อย อาจเกิดจาก HDD เริ่มเสื่อมสภาพหรือมัลแวร์ ให้สแกนไวรัสและประเมินการอัปเกรด SSD/RAM',
+        },
+        {
+          id: 'nb-not-charging',
+          views: 0,
+          category: 'notebook',
+          title: 'Notebook เสียบสายชาร์จแล้วแบตเตอรี่ไม่เพิ่ม หรือไม่รับไฟ',
+          severity: 'เร่งด่วน',
+          tags: ['แบตเตอรี่', 'ชาร์จไม่เข้า', 'อะแดปเตอร์', 'ไฟไม่เข้า', 'battery report'],
+          symptom: 'เสียบอะแดปเตอร์แล้วไอคอนแบตเตอรี่ไม่ขึ้นสถานะกำลังชาร์จ หรือเปอร์เซ็นต์แบตเตอรี่ลดลงเรื่อยๆ',
+          steps: [
+            'ตรวจสอบปลั๊กไฟผนัง/รางปลั๊ก และดูไฟ LED แสดงสถานะที่หัวชาร์จหรือพอร์ตชาร์จของ Notebook',
+            'ถอดสายชาร์จออกจากตัวเครื่องและปลั๊กไฟ ตรวจดูว่าขั้วชาร์จหรือสายไฟมีรอยหัก งอ หรือสิ่งสกปรกอุดตันหรือไม่',
+            'ทำ Hard Reset / EC Reset โดยถอดสายชาร์จ กดปุ่ม Power ค้างไว้ 15-20 วินาที แล้วเสียบสายชาร์จทดสอบเปิดเครื่อง',
+            'ตรวจสอบสถานะสุขภาพแบตเตอรี่ผ่านรายงาน Battery Report ของ Windows',
+          ],
+          command: 'powercfg /batteryreport /output "%USERPROFILE%\\Desktop\\battery-report.html"',
+          escalate: 'หากเปลี่ยนเต้ารับและทำ EC Reset แล้วไม่หาย ให้ทดสอบกับอะแดปเตอร์สำรองที่สเปกตรงกัน เพื่อแยกแยะระหว่างอะแดปเตอร์เสียหรือแบตเตอรี่/บอร์ดชาร์จเสีย',
+        },
+        {
+          id: 'nb-wifi-toggle-fn',
+          views: 0,
+          category: 'notebook',
+          title: 'Notebook ปุ่มลัด Fn / Wi-Fi / เสียง ไม่ทำงานตามที่กด',
+          severity: 'เบื้องต้น',
+          tags: ['fn lock', 'ปุ่มลัด', 'คีย์บอร์ด', 'airplane mode', 'เสียงไม่ออก', 'device manager'],
+          symptom: 'กดปุ่มปรับแสงสว่าง ปรับเสียง หรือปุ่ม F1-F12 แล้วไม่ตรงกับสัญลักษณ์บนแป้นพิมพ์',
+          steps: [
+            'ทดลองกดปุ่ม Fn + Esc เพื่อปลดล็อกหรือสลับโหมด Fn Lock (บางรุ่นใช้ Fn + Shift หรือปุ่ม Airplane Mode)',
+            'ตรวจสอบว่าเปิดโหมดเครื่องบิน (Airplane Mode) ค้างไว้หรือไม่ใน Quick Settings มุมขวาล่าง',
+            'เปิด Device Manager และขยายหมวด Keyboards / Human Interface Devices เพื่อดูว่ามีเครื่องหมายตกใจสีเหลืองหรือไม่',
+          ],
+          command: 'devmgmt.msc   # เปิด Device Manager เพื่อตรวจสอบไดรเวอร์อุปกรณ์',
+          escalate: 'หากปุ่มบางปุ่มกดไม่ติดเลยแม้ในหน้า BIOS อาจเกิดจากคีย์บอร์ดเสียหรือมีน้ำหกใส่ ให้ใช้คีย์บอร์ด USB แทนชั่วคราวและส่งซ่อม',
+        },
+        {
+          id: 'printer-stuck-queue',
+          views: 0,
+          category: 'printer',
+          title: 'สั่งพิมพ์แล้วงานค้างในคิว (Print Queue) เครื่องพิมพ์ไม่ยอมพิมพ์',
+          severity: 'เร่งด่วน',
+          tags: ['ปริ้นไม่ออก', 'งานค้าง', 'spooler', 'print queue', 'error printing'],
+          symptom: 'กด Print จากโปรแกรมแล้วเอกสารค้างสถานะ Spooling หรือ Error Printing แต่เครื่องพิมพ์นิ่ง',
+          steps: [
+            'เปิด Printers & scanners ใน Windows เลือกเครื่องพิมพ์ที่ใช้งาน แล้วเปิดดู Print Queue',
+            'กดยกเลิก (Cancel) เอกสารที่ค้างอยู่ในคิวทั้งหมด และตรวจสอบว่าเครื่องพิมพ์เปิดไฟพร้อมใช้งานและมีกระดาษ/หมึกครบ',
+            'รีสตาร์ทบริการ Print Spooler เพื่อล้างคิวที่ค้างฝังอยู่ในระบบ',
+            'ทดลองพิมพ์หน้าทดสอบ (Print Test Page) อีกครั้งก่อนสั่งพิมพ์งานจริง',
+          ],
+          command: 'net stop spooler && del /Q /F %systemroot%\\System32\\spool\\PRINTERS\\* && net start spooler',
+          escalate: 'หากพิมพ์ Test Page ผ่านแต่พิมพ์จากโปรแกรมเฉพาะไม่ได้ ให้ตรวจสอบการตั้งค่าขนาดกระดาษ (A4/Letter) หรือ Default Printer ในโปรแกรมนั้น',
+        },
+        {
+          id: 'printer-faded-lines',
+          views: 0,
+          category: 'printer',
+          title: 'งานพิมพ์จาง มีเส้นขวาง หรือหมึกพิมพ์ไม่สม่ำเสมอ',
+          severity: 'ปานกลาง',
+          tags: ['พิมพ์จาง', 'เส้นขวาง', 'หมึก', 'โทนเนอร์', 'หัวพิมพ์ตัน', 'nozzle'],
+          symptom: 'ตัวอักษรขาดหาย จางบางส่วน หรือมีเส้นแนวนอน/แนวตั้งปรากฏบนกระดาษที่พิมพ์ออกมา',
+          steps: [
+            'ตรวจสอบระดับน้ำหมึกหรือผงโทนเนอร์ และตรวจดูว่าไม่ได้เปิดโหมด Draft / Toner Save โดยไม่ตั้งใจ',
+            'สำหรับเครื่องพิมพ์ Inkjet ให้สั่งทำความสะอาดหัวพิมพ์ (Printhead Cleaning) 1-2 รอบ แล้วพิมพ์ Nozzle Check เพื่อดูผล',
+            'สำหรับเครื่องพิมพ์ Laser ให้เขย่าตลับโทนเนอร์เบาๆ ในแนวนอนเพื่อกระจายผงหมึก และตรวจเช็กว่าดึงแถบซีลออกครบถ้วน',
+          ],
+          command: 'control printers   # เปิดหน้าต่างจัดการเครื่องพิมพ์และ Preferences',
+          escalate: 'หากทำความสะอาดหัวพิมพ์แล้วยังมีเส้นขาดชัดเจน อาจเกิดจากหัวพิมพ์ตันถาวรหรือ Drum/ตลับหมึกหมดอายุ',
+        },
+        {
+          id: 'net-no-internet',
+          views: 0,
+          category: 'internet',
+          title: 'เชื่อมต่อ Wi-Fi หรือสาย LAN ได้ แต่เข้าเว็บไซต์/ระบบงานไม่ได้',
+          severity: 'เร่งด่วน',
+          tags: ['เน็ตหลุด', 'เข้าเว็บไม่ได้', 'lan', 'dns', 'ipconfig', 'no internet'],
+          symptom: 'ไอคอนเครือข่ายแสดงเชื่อมต่อแล้ว หรือขึ้น No Internet, secured แต่เปิดเว็บหรือระบบภายในไม่ได้',
+          steps: [
+            'ตรวจสอบสาย LAN ว่าเสียบแน่นทั้งฝั่งเครื่องและจุดกระจายสัญญาณ (Switch/Wall Jack) หรือลองสลับเชื่อมต่อ Wi-Fi ทดสอบ',
+            'ล้างแคช DNS และรีเฟรชการตั้งค่า IP อัตโนมัติ (DHCP) ผ่าน Command Prompt',
+            'ตรวจสอบว่าเปิด Proxy หรือ VPN ค้างไว้โดยไม่จำเป็นหรือไม่ และทดลองเปิดเว็บไซต์อื่นเพื่อเทียบอาการ',
+          ],
+          command: 'ipconfig /flushdns && ipconfig /release && ipconfig /renew',
+          escalate: 'หากเครื่องอื่นในวงเดียวกันใช้งานได้ปกติแต่เครื่องนี้ยังไม่ได้ ให้ตรวจสอบการตั้งค่า Static IP/DNS หรือพอร์ต Switch ที่เชื่อมต่อ',
+        },
+        {
+          id: 'net-wifi-disconnect',
+          views: 0,
+          category: 'internet',
+          title: 'Wi-Fi หลุดบ่อย หรือสัญญาณอ่อนเฉพาะบางจุด',
+          severity: 'ปานกลาง',
+          tags: ['wi-fi', 'ไวไฟหลุด', 'สัญญาณอ่อน', 'access point', 'netsh'],
+          symptom: 'ใช้งานอยู่ดีๆ แล้วหลุดการเชื่อมต่อ Wi-Fi หรือความเร็วตกวูบเป็นระยะ',
+          steps: [
+            'เดินขยับเข้าใกล้ Access Point หรือจุดกระจายสัญญาณ เพื่อดูว่าสัญญาณดีขึ้นหรือไม่',
+            'กด Forget เครือข่าย Wi-Fi เดิมในเครื่อง แล้วเชื่อมต่อใหม่พร้อมกรอกรหัสผ่านอีกครั้ง',
+            'ตรวจสอบการตั้งค่า Power Management ของการ์ด Wi-Fi ไม่ให้ Windows สั่งปิดเพื่อประหยัดพลังงานจนหลุด',
+          ],
+          command: 'netsh wlan show interfaces   # ดูสถานะสัญญาณ RSSI ความเร็ว Link Speed และย่านความถี่',
+          escalate: 'หากหลุดพร้อมกันหลายเครื่องในโซนเดียวกัน อาจเกิดจาก Access Point ค้างหรือสัญญาณรบกวน ให้แจ้งทีม Network ตรวจสอบ AP',
+        },
+      ];
+
+      const STORAGE_KEY = 'pea_it_support_guides_v2';
+      const ROLE_STORAGE_KEY = 'pea_it_support_role_v1';
+      const ADMIN_ACCOUNT_STORAGE_KEY = 'pea_it_support_admin_account_v1';
+      const FB_CONFIG_STORAGE_KEY = 'pea_it_support_firebase_config_v1';
+      const FIRESTORE_COLLECTION = 'pea_it_support_guides';
+      const ADMIN_USERNAME = 'admin';
+      const ADMIN_ACCOUNTS = {
+        '503481': { label: 'Admin Account #1 (รหัส 503481)', code: 'แอดมิน พี่ตูน(บ้านแพ้ว)' },
+        '481426': { label: 'Admin Account #2 (รหัส 481426)', code: 'แอดมิน พี่รัก(สามพราน)' },
+      };
+
+      // Application State
+      const state = {
+        guides: [],
+        role: 'user', // 'user' (read-only) | 'admin' (add/edit/delete)
+        adminCode: null, // '503481' | '481426'
+        selectedCategory: 'all',
+        searchQuery: '',
+        activeGuideId: null,
+        editingGuideId: null,
+        completedSteps: new Set(),
+        dbConnected: false,
+        firestore: null,
+        unsubscribeGuides: null,
+      };
+
+      // DOM References
+      const els = {
+        modeUserBtn: document.getElementById('modeUserBtn'),
+        modeAdminBtn: document.getElementById('modeAdminBtn'),
+        roleStatusPill: document.getElementById('roleStatusPill'),
+        openDbConfigBtn: document.getElementById('openDbConfigBtn'),
+        dbStatusLabel: document.getElementById('dbStatusLabel'),
+        footerDbHint: document.getElementById('footerDbHint'),
+        dbConfigModal: document.getElementById('dbConfigModal'),
+        closeDbConfigModalBtn: document.getElementById('closeDbConfigModalBtn'),
+        cancelDbConfigBtn: document.getElementById('cancelDbConfigBtn'),
+        dbConfigForm: document.getElementById('dbConfigForm'),
+        firebaseConfigInput: document.getElementById('firebaseConfigInput'),
+        dbConfigError: document.getElementById('dbConfigError'),
+        disconnectDbBtn: document.getElementById('disconnectDbBtn'),
+        categoryGrid: document.getElementById('categoryGrid'),
+        guidesGrid: document.getElementById('guidesGrid'),
+        emptyState: document.getElementById('emptyState'),
+        totalViewsText: document.getElementById('totalViewsText'),
+        resultCountBadge: document.getElementById('resultCountBadge'),
+        searchInput: document.getElementById('searchInput'),
+        clearSearchBtn: document.getElementById('clearSearchBtn'),
+        searchSubmitBtn: document.getElementById('searchSubmitBtn'),
+        resetFiltersBtn: document.getElementById('resetFiltersBtn'),
+        // Detail Modal
+        detailModal: document.getElementById('detailModal'),
+        closeDetailModalBtn: document.getElementById('closeDetailModalBtn'),
+        closeDetailModalBtnBottom: document.getElementById('closeDetailModalBtnBottom'),
+        detailCategoryBadge: document.getElementById('detailCategoryBadge'),
+        detailSeverityBadge: document.getElementById('detailSeverityBadge'),
+        detailViewsText: document.getElementById('detailViewsText'),
+        detailModalTitle: document.getElementById('detailModalTitle'),
+        detailSymptom: document.getElementById('detailSymptom'),
+        detailTagsContainer: document.getElementById('detailTagsContainer'),
+        detailAuthorAudit: document.getElementById('detailAuthorAudit'),
+        detailAuthorAuditText: document.getElementById('detailAuthorAuditText'),
+        detailStepsList: document.getElementById('detailStepsList'),
+        stepProgressText: document.getElementById('stepProgressText'),
+        detailCommandBox: document.getElementById('detailCommandBox'),
+        detailCommandText: document.getElementById('detailCommandText'),
+        copyCommandBtn: document.getElementById('copyCommandBtn'),
+        copyCommandLabel: document.getElementById('copyCommandLabel'),
+        detailEscalate: document.getElementById('detailEscalate'),
+        adminGuideActions: document.getElementById('adminGuideActions'),
+        editGuideBtn: document.getElementById('editGuideBtn'),
+        deleteGuideBtn: document.getElementById('deleteGuideBtn'),
+        // Add / Edit Guide Modal
+        openAddGuideBtn: document.getElementById('openAddGuideBtn'),
+        addGuideModal: document.getElementById('addGuideModal'),
+        addGuideModalTitle: document.getElementById('addGuideModalTitle'),
+        saveGuideSubmitBtn: document.getElementById('saveGuideSubmitBtn'),
+        closeAddModalBtn: document.getElementById('closeAddModalBtn'),
+        cancelAddGuideBtn: document.getElementById('cancelAddGuideBtn'),
+        addGuideForm: document.getElementById('addGuideForm'),
+        guideTitle: document.getElementById('guideTitle'),
+        guideCategory: document.getElementById('guideCategory'),
+        guideSeverity: document.getElementById('guideSeverity'),
+        guideTags: document.getElementById('guideTags'),
+        guideSymptom: document.getElementById('guideSymptom'),
+        guideSteps: document.getElementById('guideSteps'),
+        guideCommand: document.getElementById('guideCommand'),
+        // Admin Auth Modal
+        adminAuthModal: document.getElementById('adminAuthModal'),
+        closeAdminAuthModalBtn: document.getElementById('closeAdminAuthModalBtn'),
+        cancelAdminAuthBtn: document.getElementById('cancelAdminAuthBtn'),
+        adminAuthForm: document.getElementById('adminAuthForm'),
+        adminUserInput: document.getElementById('adminUserInput'),
+        adminPinInput: document.getElementById('adminPinInput'),
+        adminAuthError: document.getElementById('adminAuthError'),
+        // Checklist Modal
+        openChecklistBtn: document.getElementById('openChecklistBtn'),
+        checklistModal: document.getElementById('checklistModal'),
+        closeChecklistModalBtn: document.getElementById('closeChecklistModalBtn'),
+        closeChecklistModalBtnBottom: document.getElementById('closeChecklistModalBtnBottom'),
+        resetChecklistBtn: document.getElementById('resetChecklistBtn'),
+        // Toast
+        toastBanner: document.getElementById('toastBanner'),
+        toastMessage: document.getElementById('toastMessage'),
+      };
+
+      let toastTimer = null;
+
+      // Show non-blocking toast message
+      function showToast(message) {
+        if (!els.toastBanner || !els.toastMessage) return;
+        els.toastMessage.textContent = message;
+        els.toastBanner.classList.remove('hidden');
+        els.toastBanner.classList.add('flex');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          els.toastBanner.classList.add('hidden');
+          els.toastBanner.classList.remove('flex');
+        }, 2800);
+      }
+
+      // Safe HTML escaping to prevent XSS
+      function escapeHTML(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      // Parse comma-separated tags cleanly
+      function parseTags(rawTags) {
+        if (Array.isArray(rawTags)) {
+          return rawTags.map((t) => String(t).trim()).filter(Boolean);
+        }
+        return String(rawTags || '')
+          .split(',')
+          .map((t) => t.trim())
+          .filter(Boolean);
+      }
+
+      // Load guides & role from localStorage with safe fallback
+      function loadGuides() {
+        try {
+          const savedRole = localStorage.getItem(ROLE_STORAGE_KEY);
+          const savedAdminCode = localStorage.getItem(ADMIN_ACCOUNT_STORAGE_KEY);
+          if (savedRole === 'admin' && ADMIN_ACCOUNTS[savedAdminCode]) {
+            state.role = 'admin';
+            state.adminCode = savedAdminCode;
+          } else {
+            state.role = 'user';
+            state.adminCode = null;
+          }
+
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            state.guides = DEFAULT_GUIDES.map((g) => ({ ...g, tags: [...(g.tags || [])] }));
+            return;
+          }
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            state.guides = parsed.map((g) => ({
+              ...g,
+              views: Number.isFinite(Number(g.views)) ? Math.max(0, Math.floor(Number(g.views))) : 0,
+              tags: Array.isArray(g.tags) ? g.tags : parseTags(g.tags),
+            }));
+          } else {
+            state.guides = DEFAULT_GUIDES.map((g) => ({ ...g, tags: [...(g.tags || [])] }));
+          }
+        } catch (err) {
+          console.error('Failed to load guides from storage:', err);
+          state.guides = DEFAULT_GUIDES.map((g) => ({ ...g, tags: [...(g.tags || [])] }));
+        }
+      }
+
+      // Save guides to localStorage
+      function saveGuides() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.guides));
+        } catch (err) {
+          console.error('Failed to save guides to storage:', err);
+          showToast('ไม่สามารถบันทึกข้อมูลลงเครื่องได้');
+        }
+      }
+
+      // Save active role to localStorage
+      function saveRole() {
+        try {
+          localStorage.setItem(ROLE_STORAGE_KEY, state.role);
+          if (state.role === 'admin' && state.adminCode) {
+            localStorage.setItem(ADMIN_ACCOUNT_STORAGE_KEY, state.adminCode);
+          } else {
+            localStorage.removeItem(ADMIN_ACCOUNT_STORAGE_KEY);
+          }
+        } catch (err) {
+          console.error('Failed to save role:', err);
+        }
+      }
+
+      // Parse JS object literal or JSON string for firebaseConfig
+      function parseFirebaseConfigInput(rawText) {
+        const cleaned = String(rawText || '').trim();
+        if (!cleaned) return null;
+
+        try {
+          return JSON.parse(cleaned);
+        } catch (_jsonErr) {
+          // Support JS object notation pasted directly from Firebase Console
+          const normalized = cleaned
+            .replace(/^(const|let|var)\s+firebaseConfig\s*=\s*/i, '')
+            .replace(/;\s*$/, '')
+            .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
+            .replace(/'/g, '"')
+            .replace(/,\s*([}\]])/g, '$1');
+          return JSON.parse(normalized);
+        }
+      }
+
+      // Update connection badge & footer hint
+      function updateDatabaseStatusUI() {
+        if (state.dbConnected) {
+          els.dbStatusLabel.textContent = 'ฐานข้อมูล: เชื่อมต่อแล้ว';
+          els.openDbConfigBtn.className =
+            'inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-100 text-xs sm:text-sm font-semibold border border-emerald-300/40 transition shrink-0';
+          if (els.footerDbHint) {
+            els.footerDbHint.textContent = 'ซิงก์ข้อมูลคู่มือกับฐานข้อมูลแบบเรียลไทม์';
+          }
+        } else {
+          els.dbStatusLabel.textContent = 'ฐานข้อมูล: ออฟไลน์';
+          els.openDbConfigBtn.className =
+            'inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold border border-white/20 transition shrink-0';
+          if (els.footerDbHint) {
+            els.footerDbHint.textContent = 'โหมดสำรองในเครื่อง (กดปุ่ม "ฐานข้อมูล" เพื่อเชื่อมต่อ Cloud แบบเรียลไทม์)';
+          }
+        }
+        refreshIcons();
+      }
+
+      // Connect to Firebase Firestore and subscribe to real-time updates
+      async function connectFirestore(configObj, showSuccessToast = true) {
+        if (!configObj || !configObj.apiKey || !configObj.projectId) {
+          throw new Error('กรุณาระบุ apiKey และ projectId ใน Firebase Configuration ให้ครบถ้วน');
+        }
+
+        if (typeof state.unsubscribeGuides === 'function') {
+          state.unsubscribeGuides();
+          state.unsubscribeGuides = null;
+        }
+
+        for (const existingApp of getApps()) {
+          await deleteApp(existingApp);
+        }
+
+        const app = initializeApp(configObj);
+        const auth = getAuth(app);
+        await signInAnonymously(auth);
+
+        const db = getFirestore(app);
+        state.firestore = db;
+        state.dbConnected = true;
+        updateDatabaseStatusUI();
+
+        const guidesCol = collection(db, FIRESTORE_COLLECTION);
+        state.unsubscribeGuides = onSnapshot(
+          guidesCol,
+          (snapshot) => {
+            const remoteGuides = [];
+            snapshot.forEach((docSnap) => {
+              const data = docSnap.data() || {};
+              remoteGuides.push({
+                id: data.id || docSnap.id,
+                category: data.category || 'pc',
+                views: Number.isFinite(Number(data.views)) ? Math.max(0, Math.floor(Number(data.views))) : 0,
+                title: data.title || '',
+                severity: data.severity || 'ปานกลาง',
+                tags: Array.isArray(data.tags) ? data.tags : parseTags(data.tags),
+                symptom: data.symptom || '',
+                steps: Array.isArray(data.steps) ? data.steps : [],
+                command: data.command || '',
+                createdByPasswordCode: data.createdByPasswordCode || '',
+                updatedByPasswordCode: data.updatedByPasswordCode || '',
+                updatedAt: data.updatedAt || '',
+                escalate:
+                  data.escalate ||
+                  'หากดำเนินการตามขั้นตอนแล้วยังไม่สำเร็จ สามารถแจ้งซ่อมผ่าน PEA Service Desk 9960 ได้ทันที',
+              });
+            });
+
+            if (remoteGuides.length > 0) {
+              remoteGuides.sort((a, b) => String(b.updatedAt || b.id).localeCompare(String(a.updatedAt || a.id)));
+              state.guides = remoteGuides;
+              saveGuides();
+            } else if (state.role === 'admin') {
+              // Seed default guides into Firestore when collection is initially empty
+              DEFAULT_GUIDES.forEach((g) => {
+                setDoc(doc(db, FIRESTORE_COLLECTION, g.id), {
+                  ...g,
+                  updatedAt: new Date().toISOString(),
+                }).catch((err) => console.error('Seed error:', err));
+              });
+            }
+
+            renderCategories();
+            renderGuides();
+            if (state.activeGuideId && els.detailViewsText) {
+              const activeGuide = state.guides.find((g) => g.id === state.activeGuideId);
+              if (activeGuide) {
+                els.detailViewsText.textContent = `เข้าชม ${(Number(activeGuide.views) || 0).toLocaleString('th-TH')} ครั้ง`;
+              }
+            }
+          },
+          (err) => {
+            console.error('Firestore listener error:', err);
+            state.dbConnected = false;
+            updateDatabaseStatusUI();
+            showToast('การเชื่อมต่อฐานข้อมูลขัดข้อง ใช้งานข้อมูลในเครื่องชั่วคราว');
+          }
+        );
+
+        if (showSuccessToast) {
+          showToast('เชื่อมต่อฐานข้อมูลแบบเรียลไทม์เรียบร้อยแล้ว');
+        }
+      }
+
+      // Persist a single guide to Firestore (and local backup)
+      async function persistGuideToDatabase(guide) {
+        saveGuides();
+        if (!state.dbConnected || !state.firestore) return;
+
+        try {
+          const payload = {
+            ...guide,
+            updatedAt: new Date().toISOString(),
+          };
+          await setDoc(doc(state.firestore, FIRESTORE_COLLECTION, guide.id), payload);
+        } catch (err) {
+          console.error('Failed to sync guide to Firestore:', err);
+          showToast('บันทึกในเครื่องแล้ว แต่ซิงก์ขึ้นฐานข้อมูลไม่สำเร็จ (ตรวจสอบสิทธิ์ Firestore)');
+        }
+      }
+
+      // Delete a single guide from Firestore (and local backup)
+      async function removeGuideFromDatabase(guideId) {
+        saveGuides();
+        if (!state.dbConnected || !state.firestore) return;
+
+        try {
+          await deleteDoc(doc(state.firestore, FIRESTORE_COLLECTION, guideId));
+        } catch (err) {
+          console.error('Failed to delete guide from Firestore:', err);
+          showToast('ลบในเครื่องแล้ว แต่ลบจากฐานข้อมูลไม่สำเร็จ');
+        }
+      }
+
+      function openDbConfigModal() {
+        els.dbConfigError.classList.add('hidden');
+        els.dbConfigError.textContent = '';
+        try {
+          els.firebaseConfigInput.value = localStorage.getItem(FB_CONFIG_STORAGE_KEY) || '';
+        } catch (_e) {
+          els.firebaseConfigInput.value = '';
+        }
+        els.dbConfigModal.classList.remove('hidden');
+        els.dbConfigModal.classList.add('flex');
+        refreshIcons();
+      }
+
+      function closeDbConfigModal() {
+        els.dbConfigModal.classList.add('hidden');
+        els.dbConfigModal.classList.remove('flex');
+      }
+
+      async function handleDbConfigSubmit(e) {
+        e.preventDefault();
+        els.dbConfigError.classList.add('hidden');
+        try {
+          const parsedConfig = parseFirebaseConfigInput(els.firebaseConfigInput.value);
+          if (!parsedConfig) {
+            throw new Error('กรุณากรอกข้อมูล Firebase Configuration ก่อนเชื่อมต่อ');
+          }
+          localStorage.setItem(FB_CONFIG_STORAGE_KEY, JSON.stringify(parsedConfig, null, 2));
+          await connectFirestore(parsedConfig, true);
+          closeDbConfigModal();
+        } catch (err) {
+          els.dbConfigError.textContent = err?.message || 'รูปแบบ Firebase Configuration ไม่ถูกต้อง';
+          els.dbConfigError.classList.remove('hidden');
+        }
+      }
+
+      async function handleDisconnectDb() {
+        if (typeof state.unsubscribeGuides === 'function') {
+          state.unsubscribeGuides();
+          state.unsubscribeGuides = null;
+        }
+        state.firestore = null;
+        state.dbConnected = false;
+        try {
+          localStorage.removeItem(FB_CONFIG_STORAGE_KEY);
+        } catch (_e) {}
+        updateDatabaseStatusUI();
+        closeDbConfigModal();
+        showToast('ยกเลิกการเชื่อมต่อฐานข้อมูล Cloud แล้ว');
+      }
+
+      // Update UI according to User (read-only) vs Admin (full CRUD) mode
+      function applyRoleUI() {
+        const isAdmin = state.role === 'admin';
+
+        if (isAdmin) {
+          const accountInfo = ADMIN_ACCOUNTS[state.adminCode];
+          els.modeAdminBtn.className =
+            'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-amber-300 text-pea-deep shadow transition';
+          els.modeUserBtn.className =
+            'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-purple-100 hover:bg-white/10 transition';
+          els.roleStatusPill.textContent = accountInfo
+            ? `${accountInfo.code}`
+            : 'โหมด Admin';
+          els.roleStatusPill.className =
+            'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-300/20 text-amber-200 border border-amber-300/40';
+          els.openAddGuideBtn.classList.remove('hidden');
+          els.openAddGuideBtn.classList.add('inline-flex');
+          els.adminGuideActions.classList.remove('hidden');
+          els.adminGuideActions.classList.add('flex');
+        } else {
+          els.modeUserBtn.className =
+            'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-pea-deep shadow transition';
+          els.modeAdminBtn.className =
+            'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-purple-100 hover:bg-white/10 transition';
+          els.roleStatusPill.textContent = 'โหมด User (ดูอย่างเดียว)';
+          els.roleStatusPill.className =
+            'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-white/15 text-purple-100 border border-white/15';
+          els.openAddGuideBtn.classList.add('hidden');
+          els.openAddGuideBtn.classList.remove('inline-flex');
+          els.adminGuideActions.classList.add('hidden');
+          els.adminGuideActions.classList.remove('flex');
+          closeAddModal();
+        }
+
+        refreshIcons();
+      }
+
+      // Open Admin PIN modal when switching to Admin
+      function openAdminAuthModal() {
+        els.adminUserInput.value = '';
+        els.adminPinInput.value = '';
+        els.adminAuthError.classList.add('hidden');
+        els.adminAuthModal.classList.remove('hidden');
+        els.adminAuthModal.classList.add('flex');
+        refreshIcons();
+        setTimeout(() => els.adminUserInput.focus(), 50);
+      }
+
+      function closeAdminAuthModal() {
+        els.adminAuthModal.classList.add('hidden');
+        els.adminAuthModal.classList.remove('flex');
+      }
+
+      function handleSwitchToUser() {
+        state.role = 'user';
+        state.adminCode = null;
+        saveRole();
+        applyRoleUI();
+        showToast('เปลี่ยนเป็นโหมด User (ดูอย่างเดียว)');
+      }
+
+      function handleAdminAuthSubmit(e) {
+        e.preventDefault();
+        const enteredUser = els.adminUserInput.value.trim().toLowerCase();
+        const enteredPin = els.adminPinInput.value.trim();
+        const accountInfo = ADMIN_ACCOUNTS[enteredPin];
+        if (enteredUser === ADMIN_USERNAME && accountInfo) {
+          state.role = 'admin';
+          state.adminCode = enteredPin;
+          saveRole();
+          closeAdminAuthModal();
+          applyRoleUI();
+          showToast(`เข้าสู่โหมด Admin (${accountInfo.code}) เรียบร้อยแล้ว`);
+        } else {
+          els.adminAuthError.classList.remove('hidden');
+          els.adminPinInput.focus();
+        }
+      }
+
+      // Refresh Lucide icons safely
+      function refreshIcons() {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      // Count guides per category
+      function getCategoryCount(categoryId) {
+        if (categoryId === 'all') return state.guides.length;
+        return state.guides.filter((g) => g.category === categoryId).length;
+      }
+
+      // Get category metadata object
+      function getCategoryMeta(categoryId) {
+        return CATEGORIES.find((c) => c.id === categoryId) || CATEGORIES[0];
+      }
+
+      // Render category filter cards
+      function renderCategories() {
+        els.categoryGrid.innerHTML = CATEGORIES.map((cat) => {
+          const isActive = state.selectedCategory === cat.id;
+          const count = getCategoryCount(cat.id);
+
+          return `
+            <button
+              type="button"
+              data-category="${escapeHTML(cat.id)}"
+              class="category-btn group text-left p-4 rounded-2xl border transition-all duration-200 flex flex-col justify-between gap-3 ${
+                isActive
+                  ? 'bg-gradient-to-br from-pea-deep via-pea-primary to-fuchsia-800 text-white border-pea-primary shadow-pea-md -translate-y-0.5'
+                  : 'bg-white text-gray-800 border-purple-100 hover:border-pea-vibrant hover:shadow-pea-sm'
+              }"
+            >
+              <div class="flex items-center justify-between w-full">
+                <span class="w-10 h-10 rounded-xl flex items-center justify-center transition ${
+                  isActive
+                    ? 'bg-white/20 text-amber-300'
+                    : cat.badgeBg
+                }">
+                  <i data-lucide="${escapeHTML(cat.icon)}" class="w-5 h-5"></i>
+                </span>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${
+                  isActive
+                    ? 'bg-white/20 text-white'
+                    : 'bg-purple-50 text-pea-primary'
+                }">
+                  ${count}
+                </span>
+              </div>
+              <div>
+                <div class="font-bold text-sm sm:text-base leading-tight">${escapeHTML(cat.label)}</div>
+                <div class="text-xs mt-0.5 ${isActive ? 'text-purple-200' : 'text-gray-500'}">
+                  ${escapeHTML(cat.sublabel)}
+                </div>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        // Attach click listeners
+        document.querySelectorAll('.category-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.selectedCategory = btn.getAttribute('data-category') || 'all';
+            renderCategories();
+            renderGuides();
+          });
+        });
+
+        refreshIcons();
+      }
+
+      // Filter guides based on active category & search query (includes tags)
+      function getFilteredGuides() {
+        const q = state.searchQuery.trim().toLowerCase();
+        return state.guides.filter((guide) => {
+          const matchesCategory =
+            state.selectedCategory === 'all' || guide.category === state.selectedCategory;
+          if (!matchesCategory) return false;
+
+          if (!q) return true;
+
+          const haystack = [
+            guide.title,
+            guide.symptom,
+            guide.severity,
+            guide.command || '',
+            ...(Array.isArray(guide.tags) ? guide.tags : []),
+            ...(Array.isArray(guide.steps) ? guide.steps : []),
+          ]
+            .join(' ')
+            .toLowerCase();
+
+          return haystack.includes(q);
+        });
+      }
+
+      // Render troubleshooting guide cards
+      function renderGuides() {
+        const filtered = getFilteredGuides();
+        const totalViews = state.guides.reduce((sum, g) => sum + (Number(g.views) || 0), 0);
+        if (els.totalViewsText) {
+          els.totalViewsText.textContent = `ยอดเข้าชมรวม ${totalViews.toLocaleString('th-TH')} ครั้ง`;
+        }
+        els.resultCountBadge.textContent = `พบ ${filtered.length} คู่มือ`;
+
+        if (filtered.length === 0) {
+          els.guidesGrid.classList.add('hidden');
+          els.emptyState.classList.remove('hidden');
+          refreshIcons();
+          return;
+        }
+
+        els.emptyState.classList.add('hidden');
+        els.guidesGrid.classList.remove('hidden');
+
+        els.guidesGrid.innerHTML = filtered
+          .map((guide) => {
+            const catMeta = getCategoryMeta(guide.category);
+            const stepsCount = Array.isArray(guide.steps) ? guide.steps.length : 0;
+            const tags = Array.isArray(guide.tags) ? guide.tags.slice(0, 3) : [];
+            const severityStyle =
+              guide.severity === 'เร่งด่วน'
+                ? 'bg-rose-100 text-rose-700 border-rose-200'
+                : guide.severity === 'เบื้องต้น'
+                ? 'bg-emerald-100 text-emerald-700 border-emerald-200'
+                : 'bg-amber-100 text-amber-800 border-amber-200';
+
+            return `
+              <article
+                class="bg-white rounded-2xl border border-purple-100 hover:border-pea-vibrant shadow-pea-sm hover:shadow-pea-md transition-all duration-200 p-5 flex flex-col justify-between group"
+              >
+                <div>
+                  <!-- Top Badges -->
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold ${catMeta.badgeBg}">
+                      <i data-lucide="${escapeHTML(catMeta.icon)}" class="w-3.5 h-3.5"></i>
+                      ${escapeHTML(catMeta.label)}
+                    </span>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border ${severityStyle}">
+                      ${escapeHTML(guide.severity || 'ปานกลาง')}
+                    </span>
+                  </div>
+
+                  <!-- Title -->
+                  <h3 class="text-base sm:text-lg font-bold text-pea-deep group-hover:text-pea-primary transition leading-snug mb-2">
+                    ${escapeHTML(guide.title)}
+                  </h3>
+
+                  <!-- Symptom Summary -->
+                  <p class="text-xs sm:text-sm text-gray-600 line-clamp-2 leading-relaxed mb-3">
+                    ${escapeHTML(guide.symptom)}
+                  </p>
+
+                  <!-- Search Tags Preview -->
+                  ${
+                    tags.length > 0 || guide.createdByPasswordCode
+                      ? `<div class="flex flex-wrap gap-1.5 mb-4">
+                          ${tags
+                            .map(
+                              (tag) =>
+                                `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-purple-50 text-pea-primary text-[11px] font-medium border border-purple-100">
+                                  #${escapeHTML(tag)}
+                                </span>`
+                            )
+                            .join('')}
+                          ${
+                            guide.createdByPasswordCode
+                              ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 text-[11px] font-semibold border border-amber-200">
+                                  ${escapeHTML(guide.createdByPasswordCode)}
+                                </span>`
+                              : ''
+                          }
+                        </div>`
+                      : '<div class="mb-4"></div>'
+                  }
+                </div>
+
+                <!-- Card Footer -->
+                <div class="pt-3.5 border-t border-purple-50 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-3 text-xs text-gray-500">
+                    <span class="inline-flex items-center gap-1">
+                      <i data-lucide="list-ordered" class="w-3.5 h-3.5 text-pea-primary"></i>
+                      ${stepsCount} ขั้นตอน
+                    </span>
+                    <span class="inline-flex items-center gap-1 text-gray-500" title="จำนวนครั้งที่เปิดดูคู่มือนี้">
+                      <i data-lucide="eye" class="w-3.5 h-3.5 text-pea-vibrant"></i>
+                      ${(Number(guide.views) || 0).toLocaleString('th-TH')}
+                    </span>
+                  </div>
+
+                  <button
+                    type="button"
+                    data-guide-id="${escapeHTML(guide.id)}"
+                    class="open-guide-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-purple-50 hover:bg-pea-primary text-pea-primary hover:text-white text-xs sm:text-sm font-semibold transition"
+                  >
+                    <span>ดูวิธีแก้</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+
+        document.querySelectorAll('.open-guide-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-guide-id');
+            if (id) openDetailModal(id);
+          });
+        });
+
+        refreshIcons();
+      }
+
+      // Increment view counter in local state + Firestore
+      async function incrementGuideViews(guide) {
+        const nextViews = (Number(guide.views) || 0) + 1;
+        guide.views = nextViews;
+        saveGuides();
+        renderGuides();
+
+        if (els.detailViewsText) {
+          els.detailViewsText.textContent = `เข้าชม ${nextViews.toLocaleString('th-TH')} ครั้ง`;
+        }
+
+        if (state.dbConnected && state.firestore) {
+          try {
+            await updateDoc(doc(state.firestore, FIRESTORE_COLLECTION, guide.id), {
+              views: increment(1),
+            });
+          } catch (_updateErr) {
+            // If document was not yet created in Firestore (e.g. default guide), upsert with current count
+            try {
+              await setDoc(
+                doc(state.firestore, FIRESTORE_COLLECTION, guide.id),
+                {
+                  ...guide,
+                  views: nextViews,
+                  updatedAt: new Date().toISOString(),
+                },
+                { merge: true }
+              );
+            } catch (syncErr) {
+              console.error('Failed to sync view count to Firestore:', syncErr);
+            }
+          }
+        }
+      }
+
+      // Open Detail Modal for a specific guide
+      function openDetailModal(guideId) {
+        const guide = state.guides.find((g) => g.id === guideId);
+        if (!guide) return;
+
+        state.activeGuideId = guide.id;
+        state.completedSteps.clear();
+
+        incrementGuideViews(guide);
+
+        const catMeta = getCategoryMeta(guide.category);
+        els.detailCategoryBadge.innerHTML = `<i data-lucide="${escapeHTML(catMeta.icon)}" class="w-3.5 h-3.5"></i> ${escapeHTML(catMeta.label)} — ${escapeHTML(catMeta.sublabel)}`;
+        els.detailSeverityBadge.textContent = `ระดับ: ${guide.severity || 'ปานกลาง'}`;
+        if (els.detailViewsText) {
+          els.detailViewsText.textContent = `เข้าชม ${(Number(guide.views) || 0).toLocaleString('th-TH')} ครั้ง`;
+        }
+        els.detailModalTitle.textContent = guide.title;
+        els.detailSymptom.textContent = guide.symptom;
+        els.detailEscalate.textContent =
+          guide.escalate ||
+          'หากทำครบทุกขั้นตอนแล้วยังไม่สามารถใช้งานได้ สามารถแจ้งซ่อมผ่าน PEA Service Desk 9960 ได้ทันที';
+
+        // Render searchable tags inside detail modal
+        const tags = Array.isArray(guide.tags) ? guide.tags : [];
+        if (tags.length > 0) {
+          els.detailTagsContainer.classList.remove('hidden');
+          els.detailTagsContainer.innerHTML = tags
+            .map(
+              (tag) =>
+                `<button
+                  type="button"
+                  data-filter-tag="${escapeHTML(tag)}"
+                  title="คลิกเพื่อค้นหาแท็กนี้"
+                  class="detail-tag-btn inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white hover:bg-pea-primary text-pea-primary hover:text-white border border-purple-200 text-xs font-medium transition"
+                >
+                  <span>#${escapeHTML(tag)}</span>
+                </button>`
+            )
+            .join('');
+
+          document.querySelectorAll('.detail-tag-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const t = btn.getAttribute('data-filter-tag') || '';
+              closeDetailModal();
+              els.searchInput.value = t;
+              syncSearchInput();
+              renderGuides();
+            });
+          });
+        } else {
+          els.detailTagsContainer.classList.add('hidden');
+          els.detailTagsContainer.innerHTML = '';
+        }
+
+        // Render Admin password code audit info if available
+        if (guide.createdByPasswordCode) {
+          els.detailAuthorAuditText.textContent = `${guide.createdByPasswordCode}`;
+          els.detailAuthorAudit.classList.remove('hidden');
+          els.detailAuthorAudit.classList.add('flex');
+        } else {
+          els.detailAuthorAudit.classList.add('hidden');
+          els.detailAuthorAudit.classList.remove('flex');
+        }
+
+        // Render steps with interactive checkboxes
+        const steps = Array.isArray(guide.steps) ? guide.steps : [];
+        els.detailStepsList.innerHTML = steps
+          .map(
+            (stepText, index) => `
+            <li class="flex items-start gap-3 p-3.5 rounded-2xl border border-purple-100 bg-white hover:border-pea-vibrant/50 transition">
+              <input
+                type="checkbox"
+                data-step-index="${index}"
+                class="step-checkbox mt-1 w-4 h-4 accent-pea-primary rounded cursor-pointer shrink-0"
+              />
+              <div class="text-xs sm:text-sm text-gray-800 leading-relaxed flex-1">
+                <span class="font-bold text-pea-primary mr-1">ขั้นตอนที่ ${index + 1}:</span>
+                <span class="step-text">${escapeHTML(stepText)}</span>
+              </div>
+            </li>
+          `
+          )
+          .join('');
+
+        updateStepProgress(steps.length);
+
+        document.querySelectorAll('.step-checkbox').forEach((checkbox) => {
+          checkbox.addEventListener('change', () => {
+            const idx = Number(checkbox.getAttribute('data-step-index'));
+            const textSpan = checkbox.closest('li')?.querySelector('.step-text');
+            if (checkbox.checked) {
+              state.completedSteps.add(idx);
+              if (textSpan) textSpan.classList.add('line-through', 'text-gray-400');
+            } else {
+              state.completedSteps.delete(idx);
+              if (textSpan) textSpan.classList.remove('line-through', 'text-gray-400');
+            }
+            updateStepProgress(steps.length);
+          });
+        });
+
+        // Command box
+        if (guide.command && guide.command.trim()) {
+          els.detailCommandBox.classList.remove('hidden');
+          els.detailCommandText.textContent = guide.command.trim();
+          els.copyCommandLabel.textContent = 'คัดลอก';
+        } else {
+          els.detailCommandBox.classList.add('hidden');
+        }
+
+        applyRoleUI();
+        els.detailModal.classList.remove('hidden');
+        els.detailModal.classList.add('flex');
+        refreshIcons();
+      }
+
+      function updateStepProgress(totalSteps) {
+        els.stepProgressText.textContent = `ทำแล้ว ${state.completedSteps.size} / ${totalSteps} ขั้นตอน`;
+      }
+
+      function closeDetailModal() {
+        els.detailModal.classList.add('hidden');
+        els.detailModal.classList.remove('flex');
+        state.activeGuideId = null;
+      }
+
+      // Copy command using execCommand fallback (iframe safe)
+      function handleCopyCommand() {
+        const text = els.detailCommandText.textContent || '';
+        if (!text) return;
+
+        try {
+          const tempArea = document.createElement('textarea');
+          tempArea.value = text;
+          tempArea.setAttribute('readonly', '');
+          tempArea.style.position = 'absolute';
+          tempArea.style.left = '-9999px';
+          document.body.appendChild(tempArea);
+          tempArea.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempArea);
+
+          els.copyCommandLabel.textContent = 'คัดลอกแล้ว';
+          showToast('คัดลอกคำสั่งไปยังคลิปบอร์ดแล้ว');
+        } catch (err) {
+          console.error('Copy failed:', err);
+          showToast('ไม่สามารถคัดลอกอัตโนมัติได้');
+        }
+      }
+
+      // Admin-only: Delete guide
+      async function handleDeleteGuide() {
+        if (state.role !== 'admin') {
+          showToast('เฉพาะโหมด Admin เท่านั้นที่สามารถลบคู่มือได้');
+          return;
+        }
+        if (!state.activeGuideId) return;
+
+        const targetId = state.activeGuideId;
+        state.guides = state.guides.filter((g) => g.id !== targetId);
+        await removeGuideFromDatabase(targetId);
+        closeDetailModal();
+        renderCategories();
+        renderGuides();
+        showToast('ลบคู่มือเรียบร้อยแล้ว');
+      }
+
+      // Admin-only: Open modal for Add or Edit
+      function openAddModal(guideToEdit = null) {
+        if (state.role !== 'admin') {
+          openAdminAuthModal();
+          return;
+        }
+
+        els.addGuideForm.reset();
+
+        if (guideToEdit) {
+          state.editingGuideId = guideToEdit.id;
+          els.addGuideModalTitle.textContent = 'แก้ไขคู่มือวิธีแก้ปัญหา IT';
+          els.saveGuideSubmitBtn.textContent = 'บันทึกการแก้ไข';
+          els.guideTitle.value = guideToEdit.title || '';
+          els.guideCategory.value = guideToEdit.category || 'pc';
+          els.guideSeverity.value = guideToEdit.severity || 'ปานกลาง';
+          els.guideTags.value = Array.isArray(guideToEdit.tags) ? guideToEdit.tags.join(', ') : '';
+          els.guideSymptom.value = guideToEdit.symptom || '';
+          els.guideSteps.value = Array.isArray(guideToEdit.steps) ? guideToEdit.steps.join('\n') : '';
+          els.guideCommand.value = guideToEdit.command || '';
+        } else {
+          state.editingGuideId = null;
+          els.addGuideModalTitle.textContent = 'เพิ่มคู่มือวิธีแก้ปัญหา IT ใหม่';
+          els.saveGuideSubmitBtn.textContent = 'บันทึกคู่มือ';
+        }
+
+        els.addGuideModal.classList.remove('hidden');
+        els.addGuideModal.classList.add('flex');
+        refreshIcons();
+      }
+
+      function closeAddModal() {
+        els.addGuideModal.classList.add('hidden');
+        els.addGuideModal.classList.remove('flex');
+        state.editingGuideId = null;
+      }
+
+      // Admin-only: Trigger edit from detail modal
+      function handleEditCurrentGuide() {
+        if (state.role !== 'admin') {
+          showToast('เฉพาะโหมด Admin เท่านั้นที่สามารถแก้ไขคู่มือได้');
+          return;
+        }
+        const target = state.guides.find((g) => g.id === state.activeGuideId);
+        if (!target) return;
+        closeDetailModal();
+        openAddModal(target);
+      }
+
+      // Admin-only: Save new or edited guide
+      async function handleAddGuideSubmit(e) {
+        e.preventDefault();
+        if (state.role !== 'admin') {
+          showToast('เฉพาะโหมด Admin เท่านั้นที่สามารถบันทึกคู่มือได้');
+          return;
+        }
+
+        try {
+          const title = els.guideTitle.value.trim();
+          const category = els.guideCategory.value;
+          const severity = els.guideSeverity.value;
+          const tags = parseTags(els.guideTags.value);
+          const symptom = els.guideSymptom.value.trim();
+          const command = els.guideCommand.value.trim();
+
+          const rawSteps = els.guideSteps.value
+            .split('\n')
+            .map((line) => line.replace(/^\d+[\).\s-]*/, '').trim())
+            .filter(Boolean);
+
+          if (!title || !symptom || rawSteps.length === 0) {
+            showToast('กรุณากรอกข้อมูลและขั้นตอนอย่างน้อย 1 ขั้นตอน');
+            return;
+          }
+
+          if (state.editingGuideId) {
+            const adminCreatorName = ADMIN_ACCOUNTS[state.adminCode]?.code || state.adminCode;
+            let updatedGuideObj = null;
+            state.guides = state.guides.map((g) => {
+              if (g.id !== state.editingGuideId) return g;
+              updatedGuideObj = {
+                ...g,
+                title,
+                category,
+                severity,
+                tags,
+                symptom,
+                steps: rawSteps,
+                command,
+                createdByPasswordCode: g.createdByPasswordCode || adminCreatorName,
+                updatedByPasswordCode: adminCreatorName,
+              };
+              return updatedGuideObj;
+            });
+            if (updatedGuideObj) {
+              await persistGuideToDatabase(updatedGuideObj);
+            }
+            closeAddModal();
+            renderCategories();
+            renderGuides();
+            showToast(`บันทึกการแก้ไขคู่มือเรียบร้อยแล้ว (${adminCreatorName})`);
+          } else {
+            const adminCreatorName = ADMIN_ACCOUNTS[state.adminCode]?.code || state.adminCode;
+            const newGuide = {
+              id: 'guide-' + Date.now(),
+              category,
+              views: 0,
+              title,
+              severity,
+              tags,
+              symptom,
+              steps: rawSteps,
+              command,
+              createdByPasswordCode: adminCreatorName,
+              escalate: 'หากดำเนินการตามขั้นตอนแล้วยังไม่สำเร็จ สามารถแจ้งซ่อมผ่าน PEA Service Desk 9960 ได้ทันที',
+            };
+
+            state.guides.unshift(newGuide);
+            await persistGuideToDatabase(newGuide);
+            closeAddModal();
+            renderCategories();
+            renderGuides();
+            showToast(`เพิ่มคู่มือใหม่เรียบร้อยแล้ว (${adminCreatorName})`);
+          }
+        } catch (err) {
+          console.error('Error saving guide:', err);
+          showToast('เกิดข้อผิดพลาดในการบันทึกคู่มือ');
+        }
+      }
+
+      // Checklist Modal Controls
+      function openChecklistModal() {
+        els.checklistModal.classList.remove('hidden');
+        els.checklistModal.classList.add('flex');
+        refreshIcons();
+      }
+
+      function closeChecklistModal() {
+        els.checklistModal.classList.add('hidden');
+        els.checklistModal.classList.remove('flex');
+      }
+
+      // Search & Filter Events
+      function syncSearchInput() {
+        state.searchQuery = els.searchInput.value;
+        if (state.searchQuery.trim().length > 0) {
+          els.clearSearchBtn.classList.remove('hidden');
+          els.clearSearchBtn.classList.add('flex');
+        } else {
+          els.clearSearchBtn.classList.add('hidden');
+          els.clearSearchBtn.classList.remove('flex');
+        }
+        renderGuides();
+      }
+
+      function bindEvents() {
+        els.searchInput.addEventListener('input', syncSearchInput);
+        els.searchInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            renderGuides();
+            els.guidesGrid.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        });
+
+        els.searchSubmitBtn.addEventListener('click', () => {
+          renderGuides();
+          els.guidesGrid.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        els.clearSearchBtn.addEventListener('click', () => {
+          els.searchInput.value = '';
+          syncSearchInput();
+          els.searchInput.focus();
+        });
+
+        // Quick popular tag buttons
+        document.querySelectorAll('.quick-tag').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const tag = btn.getAttribute('data-quick-tag') || '';
+            els.searchInput.value = tag;
+            syncSearchInput();
+            els.guidesGrid.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          });
+        });
+
+        // Empty state reset button
+        if (els.resetFiltersBtn) {
+          els.resetFiltersBtn.addEventListener('click', () => {
+            state.selectedCategory = 'all';
+            state.searchQuery = '';
+            els.searchInput.value = '';
+            syncSearchInput();
+            renderCategories();
+            renderGuides();
+          });
+        }
+
+        // Role mode switcher events
+        els.modeUserBtn.addEventListener('click', handleSwitchToUser);
+        els.modeAdminBtn.addEventListener('click', () => {
+          if (state.role === 'admin') {
+            showToast('คุณอยู่ในโหมด Admin อยู่แล้ว');
+            return;
+          }
+          openAdminAuthModal();
+        });
+
+        // Database config modal events
+        els.openDbConfigBtn.addEventListener('click', openDbConfigModal);
+        els.closeDbConfigModalBtn.addEventListener('click', closeDbConfigModal);
+        els.cancelDbConfigBtn.addEventListener('click', closeDbConfigModal);
+        els.dbConfigModal.addEventListener('click', (e) => {
+          if (e.target === els.dbConfigModal) closeDbConfigModal();
+        });
+        els.dbConfigForm.addEventListener('submit', handleDbConfigSubmit);
+        els.disconnectDbBtn.addEventListener('click', handleDisconnectDb);
+
+        // Admin auth modal events
+        els.closeAdminAuthModalBtn.addEventListener('click', closeAdminAuthModal);
+        els.cancelAdminAuthBtn.addEventListener('click', closeAdminAuthModal);
+        els.adminAuthModal.addEventListener('click', (e) => {
+          if (e.target === els.adminAuthModal) closeAdminAuthModal();
+        });
+        els.adminAuthForm.addEventListener('submit', handleAdminAuthSubmit);
+
+        // Detail modal events
+        els.closeDetailModalBtn.addEventListener('click', closeDetailModal);
+        els.closeDetailModalBtnBottom.addEventListener('click', closeDetailModal);
+        els.detailModal.addEventListener('click', (e) => {
+          if (e.target === els.detailModal) closeDetailModal();
+        });
+        els.copyCommandBtn.addEventListener('click', handleCopyCommand);
+        els.editGuideBtn.addEventListener('click', handleEditCurrentGuide);
+        els.deleteGuideBtn.addEventListener('click', handleDeleteGuide);
+
+        // Add / Edit guide modal events
+        els.openAddGuideBtn.addEventListener('click', () => openAddModal(null));
+        els.closeAddModalBtn.addEventListener('click', closeAddModal);
+        els.cancelAddGuideBtn.addEventListener('click', closeAddModal);
+        els.addGuideModal.addEventListener('click', (e) => {
+          if (e.target === els.addGuideModal) closeAddModal();
+        });
+        els.addGuideForm.addEventListener('submit', handleAddGuideSubmit);
+
+        // Checklist modal events
+        els.openChecklistBtn.addEventListener('click', openChecklistModal);
+        els.closeChecklistModalBtn.addEventListener('click', closeChecklistModal);
+        els.closeChecklistModalBtnBottom.addEventListener('click', closeChecklistModal);
+        els.checklistModal.addEventListener('click', (e) => {
+          if (e.target === els.checklistModal) closeChecklistModal();
+        });
+        els.resetChecklistBtn.addEventListener('click', () => {
+          document.querySelectorAll('.quick-check').forEach((cb) => {
+            cb.checked = false;
+          });
+          showToast('ล้างเครื่องหมายเช็กลิสต์แล้ว');
+        });
+
+        // Escape key closes open modals
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeDetailModal();
+            closeAddModal();
+            closeAdminAuthModal();
+            closeChecklistModal();
+            closeDbConfigModal();
+          }
+        });
+      }
+
+      // Initialize app on DOM ready
+      document.addEventListener('DOMContentLoaded', async () => {
+        loadGuides();
+        bindEvents();
+        applyRoleUI();
+        updateDatabaseStatusUI();
+        renderCategories();
+        renderGuides();
+        refreshIcons();
+
+        try {
+          const savedConfigRaw = localStorage.getItem(FB_CONFIG_STORAGE_KEY);
+          if (savedConfigRaw) {
+            const parsedConfig = parseFirebaseConfigInput(savedConfigRaw);
+            if (parsedConfig) {
+              await connectFirestore(parsedConfig, false);
+            }
+          }
+        } catch (err) {
+          console.error('Auto-connect Firestore failed:', err);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
