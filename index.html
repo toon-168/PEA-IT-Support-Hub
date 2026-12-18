@@ -177,13 +177,16 @@
             โหมดดูอย่างเดียว
           </span>
 
-          <!-- Cloud Database Connection Icon Button -->
+          <!-- Cloud Database Connection Icon Button (Read-only indicator for User; clickable only for พี่ตูน บ้านแพ้ว) -->
           <button
             id="openDbConfigBtn"
             type="button"
+            disabled
+            tabindex="-1"
+            aria-disabled="true"
             title="กำลังเชื่อมต่อฐานข้อมูล..."
             aria-label="กำลังเชื่อมต่อฐานข้อมูล..."
-            class="relative inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/20 transition shrink-0"
+            class="relative inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/15 text-white border border-white/20 pointer-events-none select-none shrink-0"
           >
             <span id="dbStatusIconWrap" class="inline-flex items-center justify-center">
               <i data-lucide="refresh-cw" class="w-4 h-4 text-amber-300 animate-spin"></i>
@@ -200,6 +203,16 @@
           >
             <i data-lucide="plus-circle" class="w-4 h-4 text-pea-primary shrink-0"></i>
             <span>เพิ่มคู่มือใหม่</span>
+          </button>
+
+          <!-- Admin-only Logout Button -->
+          <button
+            id="adminLogoutBtn"
+            type="button"
+            class="hidden items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-rose-500/25 hover:bg-rose-500/40 text-rose-100 border border-rose-300/40 font-semibold text-xs sm:text-sm shadow-sm transition active:scale-95 w-full sm:w-auto"
+          >
+            <i data-lucide="log-out" class="w-4 h-4 text-rose-200 shrink-0"></i>
+            <span>ออกจากระบบ</span>
           </button>
         </div>
       </div>
@@ -1041,6 +1054,7 @@
       const ADMIN_ACCOUNT_STORAGE_KEY = 'pea_it_support_admin_account_v1';
       const RTDB_URL_STORAGE_KEY = 'pea_it_support_rtdb_url_v1';
       const ADMIN_USERNAME = 'admin';
+      const SUPER_ADMIN_DB_CODE = '503481'; // แอดมิน พี่ตูน (บ้านแพ้ว)
       const ADMIN_ACCOUNTS = {
         '503481': { label: 'Admin Account #1 (รหัส 503481)', code: 'แอดมิน พี่ตูน (บ้านแพ้ว)' },
         '481426': { label: 'Admin Account #2 (รหัส 481426)', code: 'แอดมิน พี่รัก (สามพราน)' },
@@ -1119,6 +1133,7 @@
         deleteGuideBtn: document.getElementById('deleteGuideBtn'),
         // Add / Edit Guide Modal
         openAddGuideBtn: document.getElementById('openAddGuideBtn'),
+        adminLogoutBtn: document.getElementById('adminLogoutBtn'),
         addGuideModal: document.getElementById('addGuideModal'),
         addGuideModalTitle: document.getElementById('addGuideModalTitle'),
         saveGuideSubmitBtn: document.getElementById('saveGuideSubmitBtn'),
@@ -1257,15 +1272,27 @@
         }
       }
 
-      // Update connection icon & tooltip
+      function canManageDatabase() {
+        return state.role === 'admin' && state.adminCode === SUPER_ADMIN_DB_CODE;
+      }
+
+      // Update connection icon & enforce strict non-clickable display for User / other admins (data still loads live)
       function updateDatabaseStatusUI() {
+        const canEditDb = canManageDatabase();
+        els.openDbConfigBtn.disabled = !canEditDb;
+        els.openDbConfigBtn.tabIndex = canEditDb ? 0 : -1;
+        els.openDbConfigBtn.setAttribute('aria-disabled', String(!canEditDb));
+
         if (state.dbConnected) {
-          const connectedTitle = 'เชื่อมต่อฐานข้อมูลแล้ว (Real-Time)';
+          const connectedTitle = canEditDb
+            ? 'เชื่อมต่อฐานข้อมูลแล้ว (คลิกเพื่อแก้ไขการเชื่อมต่อ)'
+            : 'เชื่อมต่อฐานข้อมูลแล้ว (Real-Time)';
           els.dbStatusLabel.textContent = connectedTitle;
           els.openDbConfigBtn.title = connectedTitle;
           els.openDbConfigBtn.setAttribute('aria-label', connectedTitle);
-          els.openDbConfigBtn.className =
-            'relative inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-200 border border-emerald-300/40 transition shrink-0';
+          els.openDbConfigBtn.className = canEditDb
+            ? 'relative inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-200 border border-emerald-300/40 cursor-pointer transition shrink-0'
+            : 'relative inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-500/20 text-emerald-200 border border-emerald-300/30 pointer-events-none select-none shrink-0';
           if (els.dbStatusIconWrap) {
             els.dbStatusIconWrap.innerHTML = '<i data-lucide="cloud" class="w-4 h-4 sm:w-5 sm:h-5 text-emerald-300"></i>';
           }
@@ -1273,18 +1300,21 @@
             els.dbStatusDot.className = 'absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-pea-deep';
           }
           if (els.footerDbHint) {
-            els.footerDbHint.title = connectedTitle;
+            els.footerDbHint.title = 'เชื่อมต่อฐานข้อมูลแล้ว (Real-Time)';
           }
           if (els.footerDbIconWrap) {
             els.footerDbIconWrap.innerHTML = '<i data-lucide="cloud" class="w-4 h-4 text-emerald-400"></i>';
           }
         } else {
-          const offlineTitle = 'ออฟไลน์ (ใช้ข้อมูลสำรองในเครื่อง)';
+          const offlineTitle = canEditDb
+            ? 'ออฟไลน์ (คลิกเพื่อแก้ไขการเชื่อมต่อฐานข้อมูล)'
+            : 'ออฟไลน์ (กำลังใช้ข้อมูลสำรองในเครื่อง)';
           els.dbStatusLabel.textContent = offlineTitle;
           els.openDbConfigBtn.title = offlineTitle;
           els.openDbConfigBtn.setAttribute('aria-label', offlineTitle);
-          els.openDbConfigBtn.className =
-            'relative inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/15 hover:bg-white/25 text-purple-200 border border-white/20 transition shrink-0';
+          els.openDbConfigBtn.className = canEditDb
+            ? 'relative inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/15 hover:bg-white/25 text-purple-200 border border-white/20 cursor-pointer transition shrink-0'
+            : 'relative inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/10 text-purple-200 border border-white/15 pointer-events-none select-none shrink-0';
           if (els.dbStatusIconWrap) {
             els.dbStatusIconWrap.innerHTML = '<i data-lucide="cloud-off" class="w-4 h-4 sm:w-5 sm:h-5 text-amber-300"></i>';
           }
@@ -1292,7 +1322,7 @@
             els.dbStatusDot.className = 'absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-pea-deep';
           }
           if (els.footerDbHint) {
-            els.footerDbHint.title = offlineTitle;
+            els.footerDbHint.title = 'ออฟไลน์ (กำลังใช้ข้อมูลสำรองในเครื่อง)';
           }
           if (els.footerDbIconWrap) {
             els.footerDbIconWrap.innerHTML = '<i data-lucide="cloud-off" class="w-4 h-4 text-amber-300"></i>';
@@ -1422,22 +1452,43 @@
         }
       }
 
+      function syncModalBodyLock() {
+        const anyModalOpen = [
+          els.dbConfigModal,
+          els.detailModal,
+          els.addGuideModal,
+          els.adminAuthModal,
+          els.checklistModal,
+        ].some((modalEl) => modalEl && !modalEl.classList.contains('hidden'));
+
+        document.body.classList.toggle('overflow-hidden', anyModalOpen);
+      }
+
       function openDbConfigModal() {
+        if (!canManageDatabase()) {
+          return;
+        }
         els.dbConfigError.classList.add('hidden');
         els.dbConfigError.textContent = '';
         els.firebaseConfigInput.value = state.rtdbUrl || DEFAULT_RTDB_URL;
         els.dbConfigModal.classList.remove('hidden');
         els.dbConfigModal.classList.add('flex');
+        syncModalBodyLock();
         refreshIcons();
       }
 
       function closeDbConfigModal() {
         els.dbConfigModal.classList.add('hidden');
         els.dbConfigModal.classList.remove('flex');
+        syncModalBodyLock();
       }
 
       async function handleDbConfigSubmit(e) {
         e.preventDefault();
+        if (!canManageDatabase()) {
+          closeDbConfigModal();
+          return;
+        }
         els.dbConfigError.classList.add('hidden');
         try {
           const cleanUrl = normalizeRtdbUrl(els.firebaseConfigInput.value);
@@ -1456,6 +1507,10 @@
       }
 
       async function handleResetDefaultDb() {
+        if (!canManageDatabase()) {
+          closeDbConfigModal();
+          return;
+        }
         try {
           localStorage.removeItem(RTDB_URL_STORAGE_KEY);
         } catch (_e) {}
@@ -1481,6 +1536,8 @@
             'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-300/20 text-amber-200 border border-amber-300/40';
           els.openAddGuideBtn.classList.remove('hidden');
           els.openAddGuideBtn.classList.add('inline-flex');
+          els.adminLogoutBtn.classList.remove('hidden');
+          els.adminLogoutBtn.classList.add('inline-flex');
           els.adminGuideActions.classList.remove('hidden');
           els.adminGuideActions.classList.add('flex');
         } else {
@@ -1493,6 +1550,8 @@
             'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-white/15 text-purple-100 border border-white/15';
           els.openAddGuideBtn.classList.add('hidden');
           els.openAddGuideBtn.classList.remove('inline-flex');
+          els.adminLogoutBtn.classList.add('hidden');
+          els.adminLogoutBtn.classList.remove('inline-flex');
           els.adminGuideActions.classList.add('hidden');
           els.adminGuideActions.classList.remove('flex');
           closeAddModal();
@@ -1508,6 +1567,7 @@
         els.adminAuthError.classList.add('hidden');
         els.adminAuthModal.classList.remove('hidden');
         els.adminAuthModal.classList.add('flex');
+        syncModalBodyLock();
         refreshIcons();
         setTimeout(() => els.adminUserInput.focus(), 50);
       }
@@ -1515,14 +1575,21 @@
       function closeAdminAuthModal() {
         els.adminAuthModal.classList.add('hidden');
         els.adminAuthModal.classList.remove('flex');
+        syncModalBodyLock();
       }
 
-      function handleSwitchToUser() {
+      function handleSwitchToUser(isLogout = false) {
+        const wasAdmin = state.role === 'admin';
         state.role = 'user';
         state.adminCode = null;
+        closeDbConfigModal();
         saveRole();
         applyRoleUI();
-        showToast('เปลี่ยนเป็นโหมด User (ดูอย่างเดียว)');
+        if (isLogout || wasAdmin) {
+          showToast('ออกจากระบบ Admin แล้ว (กลับสู่โหมด User)');
+        } else {
+          showToast('เปลี่ยนเป็นโหมด User (ดูอย่างเดียว)');
+        }
       }
 
       function handleAdminAuthSubmit(e) {
@@ -1901,6 +1968,7 @@
         applyRoleUI();
         els.detailModal.classList.remove('hidden');
         els.detailModal.classList.add('flex');
+        syncModalBodyLock();
         refreshIcons();
       }
 
@@ -1912,6 +1980,7 @@
         els.detailModal.classList.add('hidden');
         els.detailModal.classList.remove('flex');
         state.activeGuideId = null;
+        syncModalBodyLock();
       }
 
       // Copy command using execCommand fallback (iframe safe)
@@ -1983,6 +2052,7 @@
 
         els.addGuideModal.classList.remove('hidden');
         els.addGuideModal.classList.add('flex');
+        syncModalBodyLock();
         refreshIcons();
       }
 
@@ -1990,6 +2060,7 @@
         els.addGuideModal.classList.add('hidden');
         els.addGuideModal.classList.remove('flex');
         state.editingGuideId = null;
+        syncModalBodyLock();
       }
 
       // Admin-only: Trigger edit from detail modal
@@ -2089,12 +2160,14 @@
       function openChecklistModal() {
         els.checklistModal.classList.remove('hidden');
         els.checklistModal.classList.add('flex');
+        syncModalBodyLock();
         refreshIcons();
       }
 
       function closeChecklistModal() {
         els.checklistModal.classList.add('hidden');
         els.checklistModal.classList.remove('flex');
+        syncModalBodyLock();
       }
 
       // Search & Filter Events
@@ -2153,8 +2226,9 @@
           });
         }
 
-        // Role mode switcher events
-        els.modeUserBtn.addEventListener('click', handleSwitchToUser);
+        // Role mode switcher & Admin logout events
+        els.modeUserBtn.addEventListener('click', () => handleSwitchToUser(false));
+        els.adminLogoutBtn.addEventListener('click', () => handleSwitchToUser(true));
         els.modeAdminBtn.addEventListener('click', () => {
           if (state.role === 'admin') {
             showToast('คุณอยู่ในโหมด Admin อยู่แล้ว');
@@ -2163,66 +2237,40 @@
           openAdminAuthModal();
         });
 
-        // Database config modal events
+        // Database config modal events (locked until explicit close button click)
         els.openDbConfigBtn.addEventListener('click', openDbConfigModal);
         els.closeDbConfigModalBtn.addEventListener('click', closeDbConfigModal);
         els.cancelDbConfigBtn.addEventListener('click', closeDbConfigModal);
-        els.dbConfigModal.addEventListener('click', (e) => {
-          if (e.target === els.dbConfigModal) closeDbConfigModal();
-        });
         els.dbConfigForm.addEventListener('submit', handleDbConfigSubmit);
         els.disconnectDbBtn.addEventListener('click', handleResetDefaultDb);
 
-        // Admin auth modal events
+        // Admin auth modal events (locked until explicit close/cancel or valid submit)
         els.closeAdminAuthModalBtn.addEventListener('click', closeAdminAuthModal);
         els.cancelAdminAuthBtn.addEventListener('click', closeAdminAuthModal);
-        els.adminAuthModal.addEventListener('click', (e) => {
-          if (e.target === els.adminAuthModal) closeAdminAuthModal();
-        });
         els.adminAuthForm.addEventListener('submit', handleAdminAuthSubmit);
 
-        // Detail modal events
+        // Detail modal events (locked until explicit close/finish button click)
         els.closeDetailModalBtn.addEventListener('click', closeDetailModal);
         els.closeDetailModalBtnBottom.addEventListener('click', closeDetailModal);
-        els.detailModal.addEventListener('click', (e) => {
-          if (e.target === els.detailModal) closeDetailModal();
-        });
         els.copyCommandBtn.addEventListener('click', handleCopyCommand);
         els.editGuideBtn.addEventListener('click', handleEditCurrentGuide);
         els.deleteGuideBtn.addEventListener('click', handleDeleteGuide);
 
-        // Add / Edit guide modal events
+        // Add / Edit guide modal events (locked until explicit close/cancel or save)
         els.openAddGuideBtn.addEventListener('click', () => openAddModal(null));
         els.closeAddModalBtn.addEventListener('click', closeAddModal);
         els.cancelAddGuideBtn.addEventListener('click', closeAddModal);
-        els.addGuideModal.addEventListener('click', (e) => {
-          if (e.target === els.addGuideModal) closeAddModal();
-        });
         els.addGuideForm.addEventListener('submit', handleAddGuideSubmit);
 
-        // Checklist modal events
+        // Checklist modal events (locked until explicit close button click)
         els.openChecklistBtn.addEventListener('click', openChecklistModal);
         els.closeChecklistModalBtn.addEventListener('click', closeChecklistModal);
         els.closeChecklistModalBtnBottom.addEventListener('click', closeChecklistModal);
-        els.checklistModal.addEventListener('click', (e) => {
-          if (e.target === els.checklistModal) closeChecklistModal();
-        });
         els.resetChecklistBtn.addEventListener('click', () => {
           document.querySelectorAll('.quick-check').forEach((cb) => {
             cb.checked = false;
           });
           showToast('ล้างเครื่องหมายเช็กลิสต์แล้ว');
-        });
-
-        // Escape key closes open modals
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape') {
-            closeDetailModal();
-            closeAddModal();
-            closeAdminAuthModal();
-            closeChecklistModal();
-            closeDbConfigModal();
-          }
         });
       }
 
